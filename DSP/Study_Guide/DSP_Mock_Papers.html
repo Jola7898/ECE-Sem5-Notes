@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EC301 DSP: Mock End-Term Papers (Sets A, B, C)</title>
+<style>
+  :root { --ink:#1b1b1b; --muted:#555; --rule:#999; --bg:#fafaf7; --key:#f1f5ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#e9e9e4; color:var(--ink); font-family:"Times New Roman", Georgia, serif; font-size:16px; line-height:1.5; }
+  nav { position:sticky; top:0; z-index:5; background:#222; color:#fff; padding:8px 16px; font-family:system-ui, sans-serif; font-size:14px; display:flex; gap:16px; flex-wrap:wrap; }
+  nav a { color:#fff; text-decoration:none; opacity:.85; } nav a:hover { opacity:1; text-decoration:underline; }
+  .paper { background:var(--bg); max-width:820px; margin:24px auto; padding:48px 56px; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .hdr { display:flex; justify-content:space-between; font-style:italic; }
+  .center { text-align:center; }
+  .meta { display:flex; justify-content:space-between; margin:6px 0; }
+  .title { font-weight:bold; letter-spacing:.3px; }
+  .note { border:1px solid var(--rule); padding:4px 10px; margin:10px 0 18px; background:#eee; }
+  .q { margin:18px 0 6px; }
+  .q > b { margin-right:4px; }
+  .part { margin:6px 0 6px 22px; }
+  .sub { margin:2px 0 2px 46px; }
+  .eq { text-align:center; margin:8px 0; font-style:italic; }
+  .tag { text-align:right; font-size:15px; margin-top:4px; }
+  .set { display:inline-block; border:1.5px solid var(--ink); padding:0 8px; font-weight:bold; font-style:normal; }
+  .foot { text-align:center; margin-top:28px; color:var(--muted); }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.9em; line-height:1.1; }
+  .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 2px; }
+  details.key { background:var(--key); border:1px dashed #7a9; padding:10px 16px; margin-top:28px; font-family:system-ui, sans-serif; font-size:14px; line-height:1.55; }
+  details.key summary { cursor:pointer; font-weight:600; }
+  details.key li { margin:4px 0; }
+  code { font-family:Consolas, monospace; font-size:13px; }
+  @media print {
+    body { background:#fff; } nav { display:none; }
+    .paper { box-shadow:none; margin:0; max-width:none; padding:24px 32px; page-break-after:always; }
+    details.key { page-break-before:always; }
+    details.key:not([open]) { display:none; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <strong>EC301 Mock Papers</strong>
+  <a href="#A">Set A</a><a href="#B">Set B</a><a href="#C">Set C</a>
+  <span style="opacity:.6">Answer keys are collapsed at the end of each set. Closed keys don't print.</span>
+</nav>
+
+<!-- ============================ SET A ============================ -->
+<section class="paper" id="A">
+  <div class="hdr"><span>Total no. of Pages: 02</span><span>Roll no. ____________</span></div>
+  <div class="center"><b>5<sup>th</sup> SEMESTER &nbsp;&nbsp;&nbsp; B.Tech</b></div>
+  <div class="meta"><span class="title">END TERM EXAMINATION (MOCK) <span class="set">SET A</span></span><span><i>Nov-2025</i></span></div>
+  <div class="title">COURSE CODE: EC301 &nbsp; COURSE TITLE: DIGITAL SIGNAL PROCESSING</div>
+  <div class="meta"><i>Time: 03:00 Hours</i><i>Max. Marks: 40</i></div>
+  <div class="note">Note: All questions carry equal marks.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Assume suitable missing data, if any.</div>
+
+  <div class="q"><b>Q.1</b> <i>Attempt either part (a &amp; b) or (c &amp; d)</i></div>
+  <div class="part">(a) Two finite sequences are given as x<sub>1</sub>(n) = {1, 2, 3, 4} and x<sub>2</sub>(n) = {2, 1, 0, 1}.</div>
+  <div class="sub">I. Compute the 4-point DFTs X<sub>1</sub>(k) and X<sub>2</sub>(k) using the DFT matrix W<sub>4</sub>.</div>
+  <div class="sub">II. Obtain the 4-point circular convolution x<sub>1</sub>(n) ⊛ x<sub>2</sub>(n) using the DFT–IDFT method.</div>
+  <div class="sub">III. Obtain the linear convolution using circular convolution. State the minimum DFT length required.</div>
+  <div class="sub">IV. Explain why the results of II and III differ (time-domain aliasing).</div>
+  <div class="part">(b) State and explain the circular time-shift, circular convolution and Parseval's properties of the DFT. Does zero padding improve the frequency resolution of a DFT? Justify.</div>
+  <div class="part">(c) An FIR filter has impulse response h(n) = {1, 1, 1}. Find its output for the input</div>
+  <div class="eq">x(n) = {1, 2, −1, 2, 3, −2, −3, −1, 1, 1, 2, −1}</div>
+  <div class="sub">using (I) the overlap-add method and (II) the overlap-save method, with 5-point circular convolutions. Compare the two methods.</div>
+  <div class="part">(d) Find all possible sequences x(n) for</div>
+  <div class="eq">X(z) = <span class="frac"><span>1</span><span>1 − 2.5z<sup>−1</sup> + z<sup>−2</sup></span></span></div>
+  <div class="sub">for each valid ROC. If X(z) is the system function of an LTI system, comment on the causality and stability of the system for each ROC.</div>
+  <div class="tag">[8M][CO1][BTL3]</div>
+
+  <div class="q"><b>Q.2</b> (a) Realize the system</div>
+  <div class="eq">H(z) = <span class="frac"><span>1 + 0.5z<sup>−1</sup></span><span>1 − 0.75z<sup>−1</sup> + 0.125z<sup>−2</sup></span></span></div>
+  <div class="part">in Direct Form-I, Direct Form-II, cascade and parallel forms. Which form is canonic, and why?</div>
+  <div class="part">(b) An FIR lattice filter has reflection coefficients K<sub>1</sub> = 1/2, K<sub>2</sub> = 1/3 and K<sub>3</sub> = 1/4. Using the step-up recursion, find the direct-form coefficients and draw both structures.</div>
+  <div class="tag">[8M][CO2][BTL4]</div>
+
+  <div class="q"><b>Q.3</b> (a) Compare the Von Neumann, Harvard, modified Harvard and Super Harvard (SHARC) architectures. Explain how bit-reversed and circular addressing modes speed up FFT and FIR filtering.</div>
+  <div class="part">(b) Design a linear-phase FIR low-pass filter of length M = 15 using the frequency sampling technique (Type-I), with</div>
+  <div class="eq">H<sub>r</sub>(k) = 1 for k = 0, 1, 2, 3 &nbsp;&nbsp;and&nbsp;&nbsp; H<sub>r</sub>(k) = 0 for k = 4, 5, 6, 7.</div>
+  <div class="tag">[8M][CO5][BTL4]</div>
+
+  <div class="q"><b>Q.4</b> (a) An analog filter has transfer function</div>
+  <div class="eq">H(s) = <span class="frac"><span>s + 0.1</span><span>(s + 0.1)<sup>2</sup> + 9</span></span></div>
+  <div class="part">Design the equivalent digital filter using the impulse invariant method for sampling period T = 0.1 s. Why is impulse invariance unsuitable for high-pass filters?</div>
+  <div class="part">(b) Design a low-pass FIR filter with frequency response</div>
+  <div class="eq">H<sub>d</sub>(e<sup>jω</sup>) = 1 for |ω| ≤ π/4; &nbsp;&nbsp; 0 for π/4 &lt; |ω| ≤ π</div>
+  <div class="part">Find h(n) for M = 11 using the Hanning window. Also find H(z) and sketch the magnitude response.</div>
+  <div class="tag">[8M][CO3][BTL4]</div>
+
+  <div class="q"><b>Q.5</b> (a) Design a digital Butterworth low-pass filter using the bilinear transformation (T = 1 s) that satisfies</div>
+  <div class="eq">0.8 ≤ |H(e<sup>jω</sup>)| ≤ 1 for 0 ≤ ω ≤ 0.2π; &nbsp;&nbsp; |H(e<sup>jω</sup>)| ≤ 0.2 for 0.6π ≤ ω ≤ π</div>
+  <div class="part">(b) Finite word-length effects:</div>
+  <div class="sub">I. Represent −0.375 in sign-magnitude, 1's complement and 2's complement form using 1 sign bit + 3 bits.</div>
+  <div class="sub">II. Explain zero-input limit cycles. Find the dead band of y(n) = 0.9y(n−1) + x(n) when rounding to B = 4 bits.</div>
+  <div class="sub">III. Find the SQNR of an ADC with B = 8 bits when the input variance is σ<sub>x</sub><sup>2</sup> = 1/16.</div>
+  <div class="tag">[8M][CO4][BTL4]</div>
+  <div class="foot">— End of Set A —</div>
+
+  <details class="key"><summary>Answer key: Set A (final values only)</summary>
+  <ul>
+    <li><b>1(a)</b> X<sub>1</sub>(k) = {10, −2+2j, −2, −2−2j}; X<sub>2</sub>(k) = {4, 2, 0, 2}. Circular: {8, 8, 12, 12}. Linear (N ≥ 4+4−1 = 7): {2, 5, 8, 12, 6, 3, 4}. Check the aliasing: 2+6 = 8, 5+3 = 8, 8+4 = 12.</li>
+    <li><b>1(c)</b> y(n) = {1, 3, 2, 3, 4, 3, −2, −6, −3, 1, 4, 2, 1, −1}. Both methods give the same result.</li>
+    <li><b>1(d)</b> X(z) = −(1/3)/(1−0.5z<sup>−1</sup>) + (4/3)/(1−2z<sup>−1</sup>). ROC |z| &gt; 2: causal, unstable. 0.5 &lt; |z| &lt; 2: x(n) = −(1/3)(0.5)<sup>n</sup>u(n) − (4/3)2<sup>n</sup>u(−n−1). This ROC is stable but non-causal. ROC |z| &lt; 0.5: anti-causal, unstable.</li>
+    <li><b>2(a)</b> Poles at 0.5 and 0.25. Cascade: [(1+0.5z<sup>−1</sup>)/(1−0.5z<sup>−1</sup>)]·[1/(1−0.25z<sup>−1</sup>)]. Parallel: 4/(1−0.5z<sup>−1</sup>) − 3/(1−0.25z<sup>−1</sup>). DF-II is canonic because it uses 2 delays (= order).</li>
+    <li><b>2(b)</b> A<sub>3</sub>(z) = 1 + (3/4)z<sup>−1</sup> + (1/2)z<sup>−2</sup> + (1/4)z<sup>−3</sup>.</li>
+    <li><b>3(b)</b> α = 7. h(n) = h(14−n): h(0…7) = {−0.0498, 0.0412, 0.0667, −0.0365, −0.1079, 0.0341, 0.3189, 0.4667}.</li>
+    <li><b>4(a)</b> H(z) = (1 − 0.9458z<sup>−1</sup>)/(1 − 1.8917z<sup>−1</sup> + 0.9802z<sup>−2</sup>). If you use h(n) = T·h<sub>a</sub>(nT), multiply this by T = 0.1. Impulse invariance aliases because a high-pass response is not band-limited.</li>
+    <li><b>4(b)</b> α = 5. h(n) = {0, 0, 0.0259, 0.1042, 0.2036, 0.25, 0.2036, 0.1042, 0.0259, 0, 0}. H(z) = Σh(n)z<sup>−n</sup>.</li>
+    <li><b>5(a)</b> Ω<sub>p</sub> = 0.6498 and Ω<sub>s</sub> = 2.7528 rad/s (prewarped). N = 1.30, so N = 2. Ω<sub>c</sub> = 0.7504. H(z) = 0.2146(1+z<sup>−1</sup>)<sup>2</sup>/(1 − 0.3330z<sup>−1</sup> + 0.1912z<sup>−2</sup>).</li>
+    <li><b>5(b)</b> SM 1.011, 1's 1.100, 2's 1.101. Dead band |y| ≤ (δ/2)/(1−|a|) = (1/32)/0.1 = 0.3125. SQNR = 6.02(8) + 10.8 + 10log(1/16) ≈ 46.9 dB.</li>
+  </ul></details>
+</section>
+
+<!-- ============================ SET B ============================ -->
+<section class="paper" id="B">
+  <div class="hdr"><span>Total no. of Pages: 02</span><span>Roll no. ____________</span></div>
+  <div class="center"><b>5<sup>th</sup> SEMESTER &nbsp;&nbsp;&nbsp; B.Tech</b></div>
+  <div class="meta"><span class="title">END TERM EXAMINATION (MOCK) <span class="set">SET B</span></span><span><i>Nov-2025</i></span></div>
+  <div class="title">COURSE CODE: EC301 &nbsp; COURSE TITLE: DIGITAL SIGNAL PROCESSING</div>
+  <div class="meta"><i>Time: 03:00 Hours</i><i>Max. Marks: 40</i></div>
+  <div class="note">Note: All questions carry equal marks.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Assume suitable missing data, if any.</div>
+
+  <div class="q"><b>Q.1</b> <i>Attempt either part (a &amp; b) or (c &amp; d)</i></div>
+  <div class="part">(a) Compute the 8-point DFT of x(n) = {1, 1, 1, 1, 0, 0, 0, 0} using the radix-2 DIT FFT algorithm. Draw the complete butterfly flow graph with the input in bit-reversed order. Count the complex multiplications and compare them with the direct DFT.</div>
+  <div class="part">(b) Explain the Goertzel algorithm as a linear filtering approach to computing the DFT. Using it, compute X(1) of x(n) = {1, 2, 0, 1} (N = 4), showing v<sub>k</sub>(n) at each step. Why is it preferred in DTMF decoders?</div>
+  <div class="part">(c) Define the DCT-II and compute the 4-point DCT of x(n) = {1, 2, 2, 1}. Explain the relation between the DFT and the DCT and why the DCT is preferred for image compression (energy compaction).</div>
+  <div class="part">(d) Find the z-transform and ROC of</div>
+  <div class="eq">x[n] = n<span style="font-style:normal">(</span>½<span style="font-style:normal">)</span><sup>n</sup> u[n] − 2<sup>n</sup> u[−n − 1]</div>
+  <div class="sub">If this is the impulse response of a system, comment on its stability and causality. Also state the initial value theorem and apply it to the causal part.</div>
+  <div class="tag">[8M][CO1][BTL3]</div>
+
+  <div class="q"><b>Q.2</b> Realize the lattice-ladder structure for the system described by the difference equation</div>
+  <div class="eq">y[n] + 0.625y[n−1] + 0.25y[n−2] = x[n] + 2x[n−1] + x[n−2]</div>
+  <div class="part">x[n]: input sequence; y[n]: output sequence; n: index. Also realize the system in transposed Direct Form-II and comment on the stability of the system from the reflection coefficients.</div>
+  <div class="tag">[8M][CO2][BTL4]</div>
+
+  <div class="q"><b>Q.3</b> (a) Explain the following features of a DSP processor: (i) single-cycle MAC unit and the accumulator word length needed for N products of n-bit numbers, (ii) four-stage pipelining, (iii) barrel shifter, (iv) VLIW architecture. Represent −12.375 in IEEE-754 single-precision format.</div>
+  <div class="part">(b) An FIR filter has impulse response h(n) = {1, 2, 3, 2, 1}. Identify its linear-phase type. Find H<sub>r</sub>(ω), the phase response and the group delay. Comment on the locations of its zeros, and draw the linear-phase structure with the minimum number of multipliers.</div>
+  <div class="tag">[8M][CO5][BTL4]</div>
+
+  <div class="q"><b>Q.4</b> (a) An analog filter has transfer function</div>
+  <div class="eq">H(s) = <span class="frac"><span>2</span><span>(s + 1)(s + 2)</span></span></div>
+  <div class="part">Obtain H(z) using (i) the impulse invariant method and (ii) the bilinear transformation for T = 0.1 s. Compare the two methods with respect to aliasing and frequency warping.</div>
+  <div class="part">(b) Design a band-pass filter with frequency response</div>
+  <div class="eq">H<sub>d</sub>(e<sup>jω</sup>) = 1 for π/4 ≤ |ω| ≤ 3π/4; &nbsp;&nbsp; 0 otherwise</div>
+  <div class="part">Find h(n) for M = 7 using the Hamming window. Also find H(z) and draw its magnitude response.</div>
+  <div class="tag">[8M][CO3][BTL4]</div>
+
+  <div class="q"><b>Q.5</b> (a) Design a digital Chebyshev Type-I low-pass filter using the bilinear transformation (T = 1 s) to satisfy: pass-band ripple ≤ 1 dB for 0 ≤ ω ≤ 0.2π, and stop-band attenuation ≥ 15 dB for 0.5π ≤ ω ≤ π.</div>
+  <div class="part">(b) A low-pass digital filter with pass-band edge ω<sub>p</sub> = 0.2π is</div>
+  <div class="eq">H<sub>LP</sub>(z) = <span class="frac"><span>0.245(1 + z<sup>−1</sup>)</span><span>1 − 0.509z<sup>−1</sup></span></span></div>
+  <div class="part">Using digital-domain frequency transformation, convert it into a high-pass filter with pass-band edge ω<sub>p</sub>′ = 0.6π. List the transformations LP→LP, LP→HP, LP→BP and LP→BS.</div>
+  <div class="tag">[8M][CO4][BTL4]</div>
+  <div class="foot">— End of Set B —</div>
+
+  <details class="key"><summary>Answer key: Set B (final values only)</summary>
+  <ul>
+    <li><b>1(a)</b> X(k) = {4, 1−2.414j, 0, 1−0.414j, 0, 1+0.414j, 0, 1+2.414j}. FFT: (N/2)log<sub>2</sub>N = 12 complex multiplications. Direct DFT: N<sup>2</sup> = 64.</li>
+    <li><b>1(b)</b> cos(2π/4) = 0, so v(n) = −v(n−2) + x(n): v(0…4) = {1, 2, −1, −1, 1}. X(1) = v(4) − W<sub>4</sub>v(3) = 1 − j.</li>
+    <li><b>1(c)</b> Using the guide's definition X(k) = 2Σx(n)cos[πk(2n+1)/2N]: X = {12, 0, −2.828, 0}.</li>
+    <li><b>1(d)</b> X(z) = 0.5z<sup>−1</sup>/(1−0.5z<sup>−1</sup>)<sup>2</sup> + 1/(1−2z<sup>−1</sup>). ROC 0.5 &lt; |z| &lt; 2: stable (contains |z| = 1) and non-causal. Initial value of the causal part: x(0) = 0.</li>
+    <li><b>2</b> Step-down: K<sub>2</sub> = 0.25, K<sub>1</sub> = 0.5. Ladder: v<sub>2</sub> = 1, v<sub>1</sub> = 1.375, v<sub>0</sub> = 0.0625. |K<sub>m</sub>| &lt; 1, so the system is stable.</li>
+    <li><b>3(a)</b> Accumulator: 2n + log<sub>2</sub>N bits. −12.375 = 1 10000010 10001100000000000000000.</li>
+    <li><b>3(b)</b> Type 1 (symmetric, M odd), α = 2. H<sub>r</sub>(ω) = 3 + 4cosω + 2cos2ω. θ = −2ω. Group delay = 2 samples. Zeros come in reciprocal-conjugate groups. The structure needs 3 multipliers.</li>
+    <li><b>4(a)</b> II: H(z) = 0.2/(1 − 0.9048z<sup>−1</sup>) − 0.2/(1 − 0.8187z<sup>−1</sup>). BLT: H(z) = 0.00433(1+z<sup>−1</sup>)<sup>2</sup>/(1 − 1.7229z<sup>−1</sup> + 0.7403z<sup>−2</sup>).</li>
+    <li><b>4(b)</b> h(n) = {0, −0.0987, 0, 0.5, 0, −0.0987, 0}. H(z) = −0.0987z<sup>−1</sup> + 0.5z<sup>−3</sup> − 0.0987z<sup>−5</sup>.</li>
+    <li><b>5(a)</b> ε = 0.5088. Ω<sub>p</sub> = 0.6498 and Ω<sub>s</sub> = 2.0 (prewarped). N = 1.72, so N = 2. H<sub>a</sub>(s) = 0.4149/(s<sup>2</sup> + 0.7134s + 0.4656). H(z) = 0.1904(1+z<sup>−1</sup>)<sup>2</sup>/(1 − 0.4905z<sup>−1</sup> + 0.3452z<sup>−2</sup>).</li>
+    <li><b>5(b)</b> α = −cos(0.4π)/cos(0.2π) = −0.382. H<sub>HP</sub>(z) = 0.4203(1 − z<sup>−1</sup>)/(1 + 0.1577z<sup>−1</sup>). Check: the gain at ω = π is 1.</li>
+  </ul></details>
+</section>
+
+<!-- ============================ SET C ============================ -->
+<section class="paper" id="C">
+  <div class="hdr"><span>Total no. of Pages: 02</span><span>Roll no. ____________</span></div>
+  <div class="center"><b>5<sup>th</sup> SEMESTER &nbsp;&nbsp;&nbsp; B.Tech</b></div>
+  <div class="meta"><span class="title">END TERM EXAMINATION (MOCK) <span class="set">SET C</span></span><span><i>Nov-2025</i></span></div>
+  <div class="title">COURSE CODE: EC301 &nbsp; COURSE TITLE: DIGITAL SIGNAL PROCESSING</div>
+  <div class="meta"><i>Time: 03:00 Hours</i><i>Max. Marks: 40</i></div>
+  <div class="note">Note: All questions carry equal marks.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Assume suitable missing data, if any.</div>
+
+  <div class="q"><b>Q.1</b> <i>Attempt either part (a &amp; b) or (c &amp; d)</i></div>
+  <div class="part">(a) Obtain the 8-point DFT of the sequence</div>
+  <div class="eq">{1, 2, 3, 4, 4, 3, 2, 1}</div>
+  <div class="sub">using the DIF FFT algorithm. Explain how the same FFT flow graph can compute the IDFT.</div>
+  <div class="part">(b) Show that the DFT is obtained by sampling the DTFT (and the z-transform on the unit circle). Prove that x(n) can be recovered from N frequency samples only if N ≥ L, the length of x(n). How do the regions of the s-plane map to the z-plane under z = e<sup>sT</sup>?</div>
+  <div class="part">(c) For x(n) = {1, 2, 3} and h(n) = {1, 1, 2, 2}:</div>
+  <div class="sub">I. Find the linear convolution using circular convolution (choose N suitably).</div>
+  <div class="sub">II. Find the 4-point circular convolution and show how it relates to the linear result.</div>
+  <div class="part">(d) Find the z-transform and ROC of</div>
+  <div class="eq">x[n] = <span style="font-style:normal">(</span>⅓<span style="font-style:normal">)</span><sup>n</sup> u[n] + 2<sup>n</sup> u[−n − 1]</div>
+  <div class="sub">Plot the pole-zero pattern and ROC. Comment on the stability and causality of the corresponding system if this is its impulse response.</div>
+  <div class="tag">[8M][CO1][BTL3]</div>
+
+  <div class="q"><b>Q.2</b> (a) Determine the lattice coefficients and draw the lattice structure of the FIR filter</div>
+  <div class="eq">H(z) = 1 + 2z<sup>−1</sup> + ⅓z<sup>−2</sup></div>
+  <div class="part">Is this a minimum-phase filter? Justify using the reflection coefficients.</div>
+  <div class="part">(b) For the FIR filter h(n) = {1, 2, 3, 4, 3, 2, 1}, draw the (i) direct form, (ii) linear-phase form and (iii) two-branch polyphase structure. Compare the number of multipliers in each.</div>
+  <div class="tag">[8M][CO2][BTL4]</div>
+
+  <div class="q"><b>Q.3</b> (a) Analyze the architectural features of a modern DSP processor (TMS320 family): MAC unit, Harvard architecture, pipelining and circular buffers. Why are DSP processors preferred over general-purpose microprocessors for real-time filtering?</div>
+  <div class="part">(b) An 8-bit ADC (1 sign bit + B = 7 bits, rounding) feeds the filter H(z) = 1/(1 − 0.8z<sup>−1</sup>).</div>
+  <div class="sub">I. Find the quantization noise variance σ<sub>e</sub><sup>2</sup> and the output noise variance.</div>
+  <div class="sub">II. Explain coefficient quantization and pole sensitivity. Why are high-order IIR filters realized as cascades of second-order sections?</div>
+  <div class="tag">[8M][CO5][BTL4]</div>
+
+  <div class="q"><b>Q.4</b> (a) An analog filter has transfer function</div>
+  <div class="eq">H(s) = <span class="frac"><span>1</span><span>(s + 1)(s + 2)</span></span></div>
+  <div class="part">Design the digital equivalent using the impulse invariant method for T = 1 s. Explain the s-plane to z-plane mapping and the aliasing in this method.</div>
+  <div class="part">(b) Design a high-pass filter with frequency response</div>
+  <div class="eq">H<sub>d</sub>(e<sup>jω</sup>) = 1 for π/3 ≤ |ω| ≤ π; &nbsp;&nbsp; 0 for |ω| &lt; π/3</div>
+  <div class="part">Find h(n) for M = 9 using the Hanning window. Also find H(z) and sketch the magnitude response. Explain the Gibbs phenomenon.</div>
+  <div class="tag">[8M][CO3][BTL4]</div>
+
+  <div class="q"><b>Q.5</b> (a) Compare Butterworth and Chebyshev Type-I filters. Obtain the transfer function of an analog Chebyshev Type-I low-pass filter of order N = 2 with 0.5 dB pass-band ripple and Ω<sub>p</sub> = 1 rad/s. Give the digital-domain transformation formulas for prototype LP → BP and LP → BS.</div>
+  <div class="part">(b) An analog filter has</div>
+  <div class="eq">H<sub>a</sub>(s) = <span class="frac"><span>s + 0.1</span><span>(s + 0.1)<sup>2</sup> + 16</span></span></div>
+  <div class="part">Convert it into a digital IIR filter using the bilinear transformation. The digital filter should have a resonant frequency of ω<sub>r</sub> = π/2. Explain frequency warping and prewarping.</div>
+  <div class="tag">[8M][CO4][BTL4]</div>
+  <div class="foot">— End of Set C —</div>
+
+  <details class="key"><summary>Answer key: Set C (final values only)</summary>
+  <ul>
+    <li><b>1(a)</b> X(k) = {20, −5.828−2.414j, 0, −0.172−0.414j, 0, −0.172+0.414j, 0, −5.828+2.414j}. IDFT: feed X*(k) through the FFT, conjugate the output and divide by N.</li>
+    <li><b>1(c)</b> N ≥ 3+4−1 = 6. Linear: {1, 3, 7, 9, 10, 6}. 4-point circular: {11, 9, 7, 9} (1+10 = 11, 3+6 = 9).</li>
+    <li><b>1(d)</b> X(z) = 1/(1 − ⅓z<sup>−1</sup>) − 1/(1 − 2z<sup>−1</sup>). ROC ⅓ &lt; |z| &lt; 2: stable and non-causal (two-sided).</li>
+    <li><b>2(a)</b> K<sub>2</sub> = 1/3, K<sub>1</sub> = 2/(1+⅓) = 1.5. Since |K<sub>1</sub>| &gt; 1, the filter is not minimum phase (an FIR filter is still stable).</li>
+    <li><b>2(b)</b> Direct form: 7 multipliers. Linear-phase form: 4. Polyphase: E<sub>0</sub>(z) = 1 + 3z<sup>−1</sup> + 3z<sup>−2</sup> + z<sup>−3</sup> and E<sub>1</sub>(z) = 2 + 4z<sup>−1</sup> + 2z<sup>−2</sup>, with H(z) = E<sub>0</sub>(z<sup>2</sup>) + z<sup>−1</sup>E<sub>1</sub>(z<sup>2</sup>).</li>
+    <li><b>3(b)</b> δ = 2<sup>−7</sup>. σ<sub>e</sub><sup>2</sup> = 2<sup>−14</sup>/12 = 5.09×10<sup>−6</sup>. Σh<sup>2</sup> = 1/(1−0.64) = 2.78. σ<sub>out</sub><sup>2</sup> = 1.41×10<sup>−5</sup>.</li>
+    <li><b>4(a)</b> H(z) = 1/(1 − e<sup>−1</sup>z<sup>−1</sup>) − 1/(1 − e<sup>−2</sup>z<sup>−1</sup>) = 0.2325z<sup>−1</sup>/(1 − 0.5032z<sup>−1</sup> + 0.0498z<sup>−2</sup>).</li>
+    <li><b>4(b)</b> α = 4. h<sub>d</sub>(n) = {0.0689, 0, −0.1378, −0.2757, 0.6667, …}. h(n) = {0, 0, −0.0689, −0.2353, 0.6667, −0.2353, −0.0689, 0, 0}.</li>
+    <li><b>5(a)</b> ε = 0.3493, β = 2.428, r<sub>1</sub> = 1.008, r<sub>2</sub> = 1.420. Poles: −0.7128 ± j1.0040. H<sub>a</sub>(s) = 1.4314/(s<sup>2</sup> + 1.4256s + 1.5162). (N is even, so K = 1.5162/√(1+ε<sup>2</sup>).)</li>
+    <li><b>5(b)</b> Ω<sub>r</sub> = 4 = (2/T)tan(π/4), so T = 0.5 s. H(z) = (0.125 + 0.0061z<sup>−1</sup> − 0.1189z<sup>−2</sup>)/(1 + 0.0006z<sup>−1</sup> + 0.9512z<sup>−2</sup>).</li>
+  </ul></details>
+</section>
+</body>
+</html>

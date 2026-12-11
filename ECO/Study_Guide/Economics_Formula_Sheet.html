@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Economics (HU-301): Formula Sheet</title>
+<style>
+:root{--ink:#1a1a1a;--mut:#5a5a5a;--rule:#cfcfcf;--hl:#fff3a3}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:52rem;margin:0 auto;padding:2rem 1.2rem 4rem}
+header{text-align:center;border-bottom:1.5px solid var(--ink);padding-bottom:1rem;margin-bottom:1.5rem}
+header p{margin:.2rem 0;color:var(--mut);font-size:.92rem}
+h1{font-size:1.9rem;margin:.3rem 0;font-weight:600}
+h2{font-size:1.25rem;margin:2rem 0 .3rem;padding-bottom:.2rem;border-bottom:1px solid var(--ink)}
+h3{font-size:1rem;margin:1.1rem 0 .2rem}
+h3 .ref{font-weight:400;color:var(--mut);font-size:.85rem}
+.hot{display:inline-block;font:600 .72rem system-ui,sans-serif;background:#ffc9c9;padding:.05rem .4rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
+table{border-collapse:collapse;width:100%;margin:.4rem 0 .6rem;font-size:.93rem}
+th,td{padding:.3rem .5rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{border-bottom:1.5px solid var(--ink);font-weight:700}
+td.f{font-family:"Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+td.f b{background:var(--hl);font-weight:700;padding:0 .15em}
+.note{font-size:.88rem;color:var(--mut);margin:.2rem 0 .6rem}
+.box{border:1.5px solid var(--ink);padding:.4rem 1rem;margin:1rem 0}
+.box p{margin:.35rem 0}
+.mem{font-family:"Cambria Math",Cambria,Georgia,serif}
+@media (max-width:640px){td.f{white-space:normal}table{font-size:.85rem}}
+@page{size:A4;margin:12mm}
+@media print{body{font-size:10pt}main{padding:0;max-width:none}h2{break-after:avoid;margin-top:1.2rem}table,.box{break-inside:avoid}}
+</style></head><body><main>
+<header>
+<p>HU-301 · Engineering Economics</p>
+<h1>Formula Sheet, Units 1–4</h1>
+<p>Every formula from the study guide in one place. <span class="hot">HOT</span> = asked in past papers.</p>
+</header>
+
+<h2>Unit 1 · Microeconomics</h2>
+
+<h3>Utility and consumer equilibrium <span class="ref">(1.2)</span><span class="hot">HOT</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Marginal utility</td><td class="f">MU<sub>n</sub> = TU<sub>n</sub> − TU<sub>n−1</sub></td><td>TU is max when MU = 0</td></tr>
+<tr><td>Equi-marginal utility (equilibrium)</td><td class="f"><b>MU<sub>x</sub>/P<sub>x</sub> = MU<sub>y</sub>/P<sub>y</sub></b></td><td>Also spend all income: P<sub>x</sub>X + P<sub>y</sub>Y = M</td></tr>
+<tr><td>Marginal rate of substitution</td><td class="f">MRS<sub>xy</sub> = −ΔY/ΔX = MU<sub>x</sub>/MU<sub>y</sub></td><td>Y given up for 1 more X</td></tr>
+<tr><td>Budget line</td><td class="f">P<sub>x</sub>X + P<sub>y</sub>Y = M</td><td>Slope = −P<sub>x</sub>/P<sub>y</sub></td></tr>
+<tr><td>IC equilibrium</td><td class="f"><b>MRS<sub>xy</sub> = P<sub>x</sub>/P<sub>y</sub></b></td><td>IC tangent to budget line; IC convex</td></tr></table>
+<p class="note">If MRS &gt; P<sub>x</sub>/P<sub>y</sub> → buy more X, less Y. If MRS &lt; P<sub>x</sub>/P<sub>y</sub> → buy more Y.</p>
+
+<h3>Elasticity of demand <span class="ref">(1.3)</span><span class="hot">HOT</span></h3>
+<table><tr><th>Type</th><th>Formula</th><th>How to read the answer</th></tr>
+<tr><td>General</td><td class="f">e = %ΔQ / %Δ(determinant) = (ΔQ/Q) ÷ (ΔX/X)</td><td>Use the <i>original</i> Q and X as the base</td></tr>
+<tr><td>Price elasticity</td><td class="f"><b>e<sub>p</sub> = (ΔQ/Q) ÷ (ΔP/P)</b></td><td>Negative; quote |e|. &gt;1 elastic, =1 unitary, &lt;1 inelastic, 0 perfectly inelastic, ∞ perfectly elastic</td></tr>
+<tr><td>Income elasticity</td><td class="f">e<sub>y</sub> = (ΔQ/Q) ÷ (ΔY/Y)</td><td>&gt;1 luxury · 0 to 1 necessity · &lt;0 inferior good</td></tr>
+<tr><td>Cross elasticity</td><td class="f"><b>e<sub>xy</sub> = (ΔQ<sub>x</sub>/Q<sub>x</sub>) ÷ (ΔP<sub>y</sub>/P<sub>y</sub>)</b></td><td>+ substitutes (tea/coffee) · − complements (car/petrol) · 0 unrelated</td></tr>
+<tr><td>Advertisement elasticity</td><td class="f"><b>e<sub>a</sub> = (ΔQ/Q) ÷ (ΔA/A)</b></td><td>&gt;1 sales respond strongly to ads; &lt;1 weakly</td></tr>
+<tr><td>Arc / midpoint (optional)</td><td class="f">e = [ΔQ/((Q<sub>1</sub>+Q<sub>2</sub>)/2)] ÷ [ΔP/((P<sub>1</sub>+P<sub>2</sub>)/2)]</td><td>Same conclusion; use if asked for "arc"</td></tr></table>
+
+<h3>Production function <span class="ref">(1.4)</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Production function</td><td class="f">Q = f(L, K, N, E, T)</td><td>Physical inputs → output; no prices</td></tr>
+<tr><td>Cobb–Douglas</td><td class="f">Q = A·L<sup>α</sup>K<sup>β</sup></td><td>α+β &gt;1 increasing · =1 constant · &lt;1 decreasing returns to scale</td></tr>
+<tr><td>Marginal product</td><td class="f">MP = ΔTP/ΔL</td><td>TP max when MP = 0; operate in Stage II</td></tr></table>
+
+<h3>Monopoly / profit maximisation <span class="ref">(1.5)</span><span class="hot">HOT</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Total revenue</td><td class="f">TR = P × Q</td><td>Substitute the demand equation for P</td></tr>
+<tr><td>Marginal revenue / cost</td><td class="f">MR = dTR/dQ · MC = dTC/dQ</td><td>Differentiate</td></tr>
+<tr><td>Profit maximisation</td><td class="f"><b>MR = MC</b></td><td>2nd-order check: slope of MC &gt; slope of MR</td></tr>
+<tr><td>Profit</td><td class="f">π = TR − TC</td><td>Perfect competition: P = MR = MC; long run P = min AC</td></tr></table>
+
+<h3>Cost concepts <span class="ref">(1.6)</span><span class="hot">HOT</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Total cost</td><td class="f"><b>TC = TFC + TVC</b></td><td>TFC = TC at zero output</td></tr>
+<tr><td>Average fixed cost</td><td class="f">AFC = TFC/Q</td><td>Falls continuously</td></tr>
+<tr><td>Average variable cost</td><td class="f">AVC = TVC/Q</td><td>U-shaped</td></tr>
+<tr><td>Average total cost</td><td class="f">ATC = TC/Q = AFC + AVC</td><td>U-shaped</td></tr>
+<tr><td>Marginal cost</td><td class="f"><b>MC<sub>n</sub> = TC<sub>n</sub> − TC<sub>n−1</sub></b> = ΔTVC</td><td>MC cuts AVC and ATC at their minimum</td></tr>
+<tr><td>Accounting profit</td><td class="f">Revenue − explicit costs</td><td></td></tr>
+<tr><td>Economic profit</td><td class="f">Revenue − (explicit + implicit costs)</td><td>Implicit = opportunity cost</td></tr>
+<tr><td>Life-cycle cost</td><td class="f">Acquisition + operating + maintenance + disposal − salvage</td><td></td></tr></table>
+<p class="note">For "complete the table" questions: TVC = AVC × Q, TC = TFC + TVC, MC = difference in TC.</p>
+
+<h2>Unit 2 · Money, Banking, Public Finance, Trade</h2>
+
+<h3>Credit creation <span class="ref">(2.2)</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Total deposits created</td><td class="f"><b>Total deposits = Initial deposit × 1/CRR</b></td><td>Geometric series 1000 + 800 + 640 + …</td></tr>
+<tr><td>Credit (money) multiplier</td><td class="f">k = 1/CRR</td><td>CRR 20% → k = 5</td></tr>
+<tr><td>Credit created (derivative deposits)</td><td class="f">Total deposits − Initial deposit</td><td>5000 − 1000 = 4000</td></tr></table>
+
+<h3>Fiscal policy <span class="ref">(2.5)</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Keynesian multiplier</td><td class="f"><b>k = 1/(1 − MPC)</b> = 1/MPS</td><td>MPC 0.8 → k = 5</td></tr>
+<tr><td>Change in income</td><td class="f">ΔY = k × ΔG (or ΔI)</td><td>Each ₹1 of spending raises income by ₹k</td></tr></table>
+
+<h3>Inflation <span class="ref">(2.6)</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Inflation rate</td><td class="f">(P<sub>t</sub> − P<sub>t−1</sub>)/P<sub>t−1</sub> × 100</td><td>P = price index (CPI / WPI)</td></tr></table>
+
+<h3>Trade and balance of payments <span class="ref">(2.8, 2.9)</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Net barter terms of trade</td><td class="f">ToT = (Export price index / Import price index) × 100</td><td>Rise = favourable</td></tr>
+<tr><td>Balance of trade</td><td class="f">BOT = Visible exports − Visible imports</td><td>Goods only</td></tr>
+<tr><td>Current account</td><td class="f">CA = BOT + Invisibles (services + income + transfers)</td><td></td></tr>
+<tr><td>Balance of payments</td><td class="f">Current a/c + Capital a/c + Errors + Δ Reserves = 0</td><td>Always balances in accounting</td></tr></table>
+
+<h2>Unit 3 · Indian Economy</h2>
+
+<h3>GDP and national income <span class="ref">(3.5)</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Expenditure method</td><td class="f"><b>GDP = C + I + G + (X − M)</b></td><td>Write in a box in the exam</td></tr>
+<tr><td>Value added</td><td class="f">Value of output − Intermediate consumption</td><td>Avoids double counting</td></tr>
+<tr><td>GNP</td><td class="f">GNP = GDP + NFIA</td><td>NFIA = net factor income from abroad</td></tr>
+<tr><td>NDP</td><td class="f">NDP = GDP − Depreciation</td><td></td></tr>
+<tr><td>National income</td><td class="f">NNP at factor cost</td><td></td></tr>
+<tr><td>Market price ↔ factor cost</td><td class="f">GDP<sub>MP</sub> = GDP<sub>FC</sub> + Indirect taxes − Subsidies</td><td></td></tr>
+<tr><td>GDP deflator</td><td class="f">Nominal GDP / Real GDP × 100</td><td></td></tr>
+<tr><td>Per capita GDP</td><td class="f">GDP / Population</td><td></td></tr></table>
+
+<h2>Unit 4 · Elementary Economic Analysis</h2>
+
+<h3>Interest formulas <span class="ref">(4.1)</span><span class="hot">HOT · every year</span></h3>
+<table><tr><th>Factor</th><th>Formula</th><th>Use when</th></tr>
+<tr><td>(F/P, i, n) compound amount</td><td class="f"><b>F = P(1 + i)<sup>n</sup></b></td><td>One sum today → future</td></tr>
+<tr><td>(P/F, i, n) present worth</td><td class="f">P = F / (1 + i)<sup>n</sup></td><td>One future sum → today</td></tr>
+<tr><td>(F/A, i, n) series compound amount</td><td class="f"><b>F = A[(1 + i)<sup>n</sup> − 1] / i</b></td><td>Equal yearly deposits → total at end</td></tr>
+<tr><td>(A/F, i, n) sinking fund</td><td class="f">A = F · i / [(1 + i)<sup>n</sup> − 1]</td><td>Target future sum → yearly saving</td></tr>
+<tr><td>(P/A, i, n) series present worth</td><td class="f"><b>P = A[(1 + i)<sup>n</sup> − 1] / [i(1 + i)<sup>n</sup>]</b></td><td>Equal yearly amounts → value today</td></tr>
+<tr><td>(A/P, i, n) capital recovery</td><td class="f"><b>A = P · i(1 + i)<sup>n</sup> / [(1 + i)<sup>n</sup> − 1]</b></td><td>Sum today → equal yearly amount (EMI)</td></tr>
+<tr><td>(A/G, i, n) gradient factor</td><td class="f">(A/G) = 1/i − n/[(1 + i)<sup>n</sup> − 1]</td><td>Payments growing by G each year</td></tr>
+<tr><td>Gradient → uniform series</td><td class="f"><b>A = A<sub>1</sub> + G(A/G, i, n)</b></td><td>Then use F/A or P/A. Decreasing: A<sub>1</sub> − G(A/G)</td></tr>
+<tr><td>Effective annual rate</td><td class="f">i<sub>e</sub> = (1 + r/m)<sup>m</sup> − 1</td><td>Compounded m times a year</td></tr></table>
+<p class="note">Pairs are reciprocals: (P/F) = 1/(F/P), (A/F) = 1/(F/A), (A/P) = 1/(P/A). Also (A/P) = (A/F) + i. Payments at the <i>start</i> of each year: multiply by an extra (1 + i).</p>
+
+<h3>Comparing alternatives <span class="ref">(4.2)</span><span class="hot">HOT · every year</span></h3>
+<table><tr><th>Method</th><th>Formula (revenue problem)</th><th>Decision</th></tr>
+<tr><td>Present worth</td><td class="f"><b>PW = −P + A(P/A, i, n) + S(P/F, i, n)</b></td><td rowspan="3">Revenue problem: pick <b>MAX</b>.<br>Cost problem (costs +, salvage −): pick <b>MIN</b>.</td></tr>
+<tr><td>Future worth</td><td class="f"><b>FW = −P(F/P, i, n) + A(F/A, i, n) + S</b></td></tr>
+<tr><td>Annual equivalent</td><td class="f"><b>AE = −P(A/P, i, n) + A + S(A/F, i, n)</b></td></tr>
+<tr><td>IRR (interpolation)</td><td class="f">i* = i<sub>1</sub> + (i<sub>2</sub> − i<sub>1</sub>) × PW<sub>1</sub> / (PW<sub>1</sub> − PW<sub>2</sub>)</td><td>i at which PW = 0. Accept if IRR ≥ MARR</td></tr>
+<tr><td>Benefit–cost ratio</td><td class="f">B/C = PW of benefits / PW of costs</td><td>Accept if &gt; 1</td></tr>
+<tr><td>Payback period</td><td class="f">Investment / Annual cash inflow</td><td>Shorter is better (ignores time value)</td></tr></table>
+<p class="note">P = initial investment, A = net annual amount (income − annual cost), S = salvage value.</p>
+
+<h3>Break-even analysis <span class="ref">(4.3)</span><span class="hot">HOT</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Remember</th></tr>
+<tr><td>Contribution</td><td class="f"><b>C = Sales − Variable cost = Fixed cost + Profit</b></td><td>Per unit: SP − VC</td></tr>
+<tr><td>P/V ratio</td><td class="f"><b>P/V = Contribution / Sales</b> = (SP − VC)/SP</td><td>Express as %</td></tr>
+<tr><td>BEP (units)</td><td class="f"><b>BEP = Fixed cost / Contribution per unit</b></td><td></td></tr>
+<tr><td>BEP (₹)</td><td class="f"><b>BEP = Fixed cost / P/V ratio</b></td><td>= BEP units × SP</td></tr>
+<tr><td>Sales for target profit</td><td class="f">(Fixed cost + Target profit) / P/V ratio</td><td>In units: ÷ contribution per unit</td></tr>
+<tr><td>Margin of safety</td><td class="f"><b>MS = Actual sales − BEP sales</b> = Profit / P/V</td><td>Use as a check. MS% = MS/Sales × 100</td></tr>
+<tr><td>Profit</td><td class="f">Profit = Contribution − Fixed cost</td><td></td></tr></table>
+
+<h3>Cost sheet <span class="ref">(4.4)</span><span class="hot">HOT</span></h3>
+<table><tr><th>Step</th><th>Formula</th></tr>
+<tr><td>Material consumed</td><td class="f">Opening stock + Purchases + Carriage inwards − Closing stock</td></tr>
+<tr><td>1. Prime cost</td><td class="f"><b>Direct material + Direct labour + Direct expenses</b></td></tr>
+<tr><td>2. Works / factory cost</td><td class="f"><b>Prime cost + Factory overheads</b> (± WIP)</td></tr>
+<tr><td>3. Cost of production</td><td class="f"><b>Works cost + Office &amp; admin overheads</b></td></tr>
+<tr><td>Cost of goods sold</td><td class="f">Cost of production + Opening finished stock − Closing finished stock</td></tr>
+<tr><td>4. Total cost (cost of sales)</td><td class="f"><b>Cost of production + Selling &amp; distribution overheads</b></td></tr>
+<tr><td>5. Selling price</td><td class="f">Total cost + Profit</td></tr></table>
+<p class="note">Leave out: interest on capital, income tax, dividends, donations, fines, loss on sale of assets.</p>
+
+<h3>Make or buy <span class="ref">(4.5)</span></h3>
+<table><tr><th>What</th><th>Formula</th><th>Decision</th></tr>
+<tr><td>Buy cost</td><td class="f">Price per unit (incl. GST) × Quantity</td><td rowspan="2">Choose the lower total</td></tr>
+<tr><td>Make cost</td><td class="f">Machine + Salaries + Rent + (Material + other cost per unit) × Quantity</td></tr></table>
+
+<div class="box">
+<p><b>Factor values that keep coming back</b></p>
+<p class="mem">(A/P,25%,5) = 0.3718 · (A/F,25%,5) = 0.1218 · (P/A,20%,10) = 4.1925 · (F/A,12%,20) = 72.0524 · (F/P,12%,20) = 9.6463 · (A/P,10%,12) = 0.1468 · (A/F,10%,12) = 0.0468 · (P/A,7%,5) = 4.1002</p>
+<p><b>Exam routine for numericals:</b> draw the cash-flow diagram → write the formula with factor notation → put in the factor value (4 decimals) → calculate → one-line conclusion.</p>
+</div>
+</main></body></html>

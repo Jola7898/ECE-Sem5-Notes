@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMPATT TRAPATT BARITT Animated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study aid: a lab bench you can pause, clear and exact
+   IDEA an oscilloscope beside a cut-away of the diode, both driven by one clock
+   PICTURE the diode cross-section with carriers moving, field profile above, V and I traces below
+   COLOUR black and white with one mint field; mint marks avalanche, plasma and current
+   TYPE Space Grotesk 700 for titles, Inter for text
+   LAYOUT laptop: animation left 2/3, stage list and controls right; phone: title, animation, controls, stages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#050505);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5e5e5e,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f3f3f3,#141414);--mint:light-dark(#b8f5d0,#173f2b);--mintd:light-dark(#0c8a4c,#b8f5d0);--field:light-dark(#b8f5d0,#0e2419);--fink:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--field);color:var(--fink);padding-bottom:0}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:24px;margin-bottom:12px}
+.lead{max-width:62ch;margin:12px 0 22px;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font:600 16px/1 "Space Grotesk",Inter,sans-serif;padding:14px 22px;min-height:48px;border:0;border-radius:10px 10px 0 0;background:transparent;color:inherit;cursor:pointer}
+.tabs button:hover{background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mintd);outline-offset:2px}
+.lab{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding-top:24px}
+.cv{position:relative;width:100%}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+#dvBox{height:250px}
+#wvBox{height:250px;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:6px}
+.k{display:inline-block;vertical-align:middle;margin-right:6px}
+.k.e{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.k.h{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.k.v{width:18px;height:0;border-top:2px solid var(--ink)}
+.k.g{width:18px;height:0;border-top:2px dotted var(--ink)}
+.k.i{width:18px;height:10px;background:var(--mint);border-top:2px solid var(--mintd)}
+aside{display:flex;flex-direction:column;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button.primary{background:var(--ink);color:var(--bg)}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);flex:1 1 160px}
+input[type=range]{flex:1;accent-color:var(--mintd);height:44px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.read div{background:var(--bg);padding:10px 12px}
+.read b{display:block;font:700 22px/1.1 "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+ol.stages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.stages button{display:block;width:100%;text-align:left;font:15px/1.45 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid transparent;border-radius:10px;padding:12px 14px;cursor:pointer}
+ol.stages button strong{display:block;font-size:16px;margin-bottom:2px}
+ol.stages button.on{background:var(--mint);border-color:var(--mintd)}
+.meta{font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.meta p{margin:0 0 6px}
+.cmp{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td:first-child{font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#dvBox{height:210px}#wvBox{height:220px}.tabs button{padding:12px 14px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Avalanche transit-time diodes, one RF cycle at a time</h1>
+<p class="lead">Pick a device and watch where carriers are born, where they drift, and why the current ends up in the voltage's negative half. The cut-away and the traces below it run on the same clock.</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-impatt" data-d="impatt" aria-selected="true">IMPATT</button>
+<button role="tab" id="t-trapatt" data-d="trapatt" aria-selected="false">TRAPATT</button>
+<button role="tab" id="t-baritt" data-d="baritt" aria-selected="false">BARITT</button>
+</div></div></header>
+
+<main class="band"><div class="wrap lab">
+<section>
+<div class="cv" id="dvBox"><canvas id="dv" aria-label="Animated cross-section of the diode"></canvas></div>
+<div class="cv" id="wvBox"><canvas id="wv" aria-label="Voltage and current waveforms over two RF cycles"></canvas></div>
+<div class="legend"><span><i class="k e"></i>electron</span><span><i class="k h"></i>hole</span><span><i class="k v"></i>diode voltage</span><span id="lgG"><i class="k g"></i>carrier generation</span><span><i class="k i"></i>external current</span></div>
+</section>
+<aside>
+<div class="ctl">
+<button class="primary" id="play">Pause</button>
+<button id="prev" aria-label="Previous stage">◀ Stage</button>
+<button id="next" aria-label="Next stage">Stage ▶</button>
+<label for="spd">Speed <input type="range" id="spd" min="0.05" max="0.6" step="0.01" value="0.22"></label>
+</div>
+<div class="read">
+<div><b id="rPh">0°</b><span>RF phase</span></div>
+<div><b id="rLag">–</b><span>I lags V by</span></div>
+<div><b id="rP">–</b><span>RF power</span></div>
+</div>
+<ol class="stages" id="stages"></ol>
+<div class="meta" id="meta"></div>
+</aside>
+</div></main>
+
+<section class="band cmp"><div class="wrap">
+<h2>Side by side</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>IMPATT</th><th>TRAPATT</th><th>BARITT</th></tr></thead>
+<tbody>
+<tr><td>Full name</td><td>IMPact ionisation Avalanche Transit Time</td><td>TRApped Plasma Avalanche Triggered Transit</td><td>BARrier Injection Transit Time</td></tr>
+<tr><td>Structure</td><td>p⁺–n–i–n⁺ (Read), or p⁺–n–n⁺</td><td>p⁺–n–n⁺ (or n⁺–p–p⁺)</td><td>p⁺–n–p⁺ (or metal–n–metal)</td></tr>
+<tr><td>How carriers appear</td><td>Avalanche at the p⁺–n junction</td><td>Avalanche front sweeps the whole n region, leaving plasma</td><td>Injected over a forward-biased barrier (no avalanche)</td></tr>
+<tr><td>Where the delay comes from</td><td>90° avalanche + 90° drift = 180°</td><td>Slow extraction of the trapped plasma</td><td>Transit only, about 3π/2</td></tr>
+<tr><td>Frequency</td><td>About 3–100+ GHz</td><td>About 1–10 GHz</td><td>About 4–8 GHz</td></tr>
+<tr><td>Efficiency</td><td>About 5–15%</td><td>About 20–60%</td><td>About 2–5%</td></tr>
+<tr><td>Noise</td><td>High (avalanche is random)</td><td>Very high</td><td>Low (no avalanche)</td></tr>
+<tr><td>Typical use</td><td>CW sources, mm-wave transmitters</td><td>High-power pulsed radar, phased arrays</td><td>Low-noise local oscillators</td></tr>
+</tbody></table></div>
+<p class="note">Timings are idealised for teaching: one bunch per cycle, transit set exactly to the design value, layer widths not to scale. Ranges are typical textbook figures.</p>
+</div></section>
+
+<script>
+{
+const TAU=Math.PI*2,N=720;
+const $=s=>document.querySelector(s);
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const col=n=>{probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
+const norm=a=>{const m=Math.max(...a)||1;return a.map(v=>v/m)};
+const conv=(g,span)=>norm(g.map((_,i)=>{let s=0;for(let k=0;k<span;k++)s+=g[(i-k+N)%N];return s}));
+const sample=f=>Array.from({length:N},(_,i)=>f(i/N));
+const lerp=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+
+/* IMPATT */
+const bdI=0.12,u2=0.5-Math.asin(bdI)/TAU,u1=Math.asin(bdI)/TAU;
+const genI=u=>(u>u1&&u<u2)?Math.exp(6*(u-u2)*TAU):0;
+/* TRAPATT */
+const VT=u=>u<.18?lerp(.4,1,u/.18):u<.32?lerp(1,.08,ease((u-.18)/.14)):u<.72?lerp(.08,.16,(u-.32)/.4):u<.85?lerp(.16,.55,ease((u-.72)/.13)):lerp(.55,.4,(u-.85)/.15);
+const IT=u=>u<.02?lerp(.1,1,u/.02):u<.72?1:u<.85?lerp(1,.1,ease((u-.72)/.13)):.1;
+const plasma=u=>u<.18?null:u<.32?[0,(u-.18)/.14]:u<.72?[.5*ease((u-.32)/.4),1-.5*ease((u-.32)/.4)]:null;
+/* BARITT */
+const injB=u=>Math.exp(2.5*(Math.sin(u*TAU)-1));
+
+const D={
+impatt:{bd:bdI,vr:[-1.15,1.15],V:u=>Math.sin(u*TAU),G:genI,span:N/2,
+ layers:[['p⁺',0,.1,'c'],['n',.1,.22,'n'],['i (drift region, length L)',.22,.9,'i'],['n⁺',.9,1,'c']],
+ stages:[[0,.25,'RF pushes the junction past breakdown','The peak field at the p⁺–n junction crosses breakdown, so impact ionisation starts. Only a few carriers exist yet.'],
+  [.25,.5,'Avalanche keeps growing: the first 90°','The voltage is past its peak but still above breakdown, so carriers keep multiplying. The bunch is largest at 180°, when the voltage falls back to breakdown.'],
+  [.5,1,'Bunch drifts across L: the second 90°','The avalanche is off. Electrons cross the i region at saturation velocity, so external current flows while V is negative. That is negative resistance.']],
+ meta:['<p><b>Bias</b> Reverse, DC just below breakdown.</p>','<p><b>Design</b> Transit time = half a cycle, so f = v<sub>d</sub> / 2L.</p>','<p><b>Watch for</b> the dotted generation curve peaking at 180°, then the mint current filling the negative half.</p>']},
+trapatt:{bd:.6,vr:[0,1.1],V:VT,I:IT,
+ layers:[['p⁺',0,.1,'c'],['n (active region)',.1,.9,'n'],['n⁺',.9,1,'c']],
+ stages:[[0,.18,'Charging: voltage overshoots','A large current pulse is forced in. With no free carriers the diode charges like a capacitor, and the voltage climbs well above breakdown.'],
+  [.18,.32,'Avalanche front sweeps through','The zone where the field exceeds breakdown races across the n region at v<sub>z</sub> = J/qN, faster than any carrier. Plasma is created in place behind it.'],
+  [.32,.72,'Plasma trapped, then extracted','The plasma screens the field, so the voltage collapses while the current stays high. Power is delivered here. Carriers creep out through p⁺ and n⁺.'],
+  [.72,1,'Recovery','The plasma is gone, the field returns and the voltage recovers, ready for the next pulse.']],
+ meta:['<p><b>Bias</b> Reverse, driven by a large current pulse.</p>','<p><b>Key formula</b> Avalanche zone velocity v<sub>z</sub> = J / qN<sub>A</sub>, several times v<sub>sat</sub>.</p>','<p><b>Watch for</b> a low voltage with a high current for most of the cycle: that is why efficiency is high.</p>']},
+baritt:{vr:[-1.15,1.15],V:u=>Math.sin(u*TAU),G:injB,span:Math.round(.75*N),
+ layers:[['p⁺',0,.12,'c'],['n (punched through)',.12,.88,'i'],['p⁺',.88,1,'c']],
+ stages:[[0,.25,'Barrier lowered, holes injected','The n region is punched through. Rising RF voltage lowers the barrier at the forward-biased p⁺–n junction, and holes are injected by thermionic emission, in step with the voltage.'],
+  [.25,.5,'Injection falls, the bunch drifts','There is no avalanche delay: injection peaks with the voltage. The holes cross the n region at saturation velocity.'],
+  [.5,1,'Transit delay puts current in the negative half','With a transit angle of about 3π/2, most of the current flows while V is negative. The negative resistance is small, so efficiency is low, but noise is low too.']],
+ meta:['<p><b>Bias</b> Just past punch-through: one junction forward, the other reverse.</p>','<p><b>Punch-through voltage</b> V<sub>pt</sub> = qNL² / 2ε<sub>s</sub>.</p>','<p><b>Watch for</b> the dotted injection curve peaking with V, with no 90° avalanche delay.</p>']}
+};
+for(const k in D){const d=D[k];d.Va=sample(d.V);
+ if(d.G){d.Ga=norm(sample(d.G));d.Ia=conv(d.Ga,d.span)}else{d.Ga=null;d.Ia=sample(d.I)}
+ const vm=d.Va.reduce((a,b)=>a+b)/N,im=d.Ia.reduce((a,b)=>a+b)/N;
+ let p=0,av=0,bv=0,ai=0,bi=0;for(let i=0;i<N;i++){const t=i/N*TAU,v=d.Va[i]-vm,c=d.Ia[i]-im;p+=v*c;av+=v*Math.cos(t);bv+=v*Math.sin(t);ai+=c*Math.cos(t);bi+=c*Math.sin(t)}
+ d.P=p/N;d.lag=((Math.atan2(av,bv)-Math.atan2(ai,bi))*180/Math.PI%360+360)%360;
+ if(k==='baritt'){let s=0;for(let i=0;i<N;i++)s+=injB(i/N);d.rate=60/(s/N)}}
+
+let dev='impatt',u=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,spd=.22,parts=[],last=0,stg=-1;
+const rnd=()=>Math.random();
+const pdots=Array.from({length:320},(_,i)=>({x:rnd(),y:rnd(),h:i%2}));
+
+function fit(c){const r=c.getBoundingClientRect(),dp=devicePixelRatio||1,w=Math.round(r.width*dp),h=Math.round(r.height*dp);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);return[x,r.width,r.height]}
+
+function field(x,d){const V=d.V(u);
+ if(dev==='impatt'){const pk=.7+.25*V,ei=.35+.08*V;if(x<.08)return 0;if(x<.1)return pk*(x-.08)/.02;if(x<.22)return pk-(pk-ei)*(x-.1)/.12;if(x<.9)return ei;return 0}
+ if(dev==='trapatt'){if(x<.08||x>.9)return 0;const r=(x-.1)/.8,pl=plasma(u);if(x<.1)return .95*V*(x-.08)/.02;
+  if(pl&&r>=pl[0]&&r<=pl[1])return .04;if(u>=.18&&u<.32){const f=(u-.18)/.14;return Math.max(.05,.95-(r-f)*1.2)}return Math.max(.03,.95*V*(1-.6*r))}
+ if(x<.12||x>.88)return 0;return(x-.12)/.76*(.55+.2*V)}
+
+function step(du){const d=D[dev];
+ if(dev==='impatt'){const n=420*genI(u)*du*TAU;for(let k=0;k<Math.floor(n)+(rnd()<n%1?1:0);k++){const y=.15+.7*rnd(),x=.13+.08*rnd();parts.push({x,y,v:1.36,t:'e'});parts.push({x,y,v:-1.4,t:'h'})}}
+ if(dev==='baritt'){const n=d.rate*injB(u)*du;for(let k=0;k<Math.floor(n)+(rnd()<n%1?1:0);k++)parts.push({x:.125,y:.12+.76*rnd(),v:1,t:'h'})}
+ if(dev==='trapatt'){const pl=plasma(u);if(pl&&u>=.32){const n=90*du;for(let k=0;k<Math.floor(n)+(rnd()<n%1?1:0);k++){const y=.12+.76*rnd();parts.push({x:.1+.8*pl[0],y,v:-.55,t:'h'});parts.push({x:.1+.8*pl[1],y,v:.55,t:'e'})}}}
+ if(dev==='trapatt'&&(u<.32||u>.8))parts=[];
+ for(const p of parts)p.x+=p.v*du;
+ const lim=dev==='impatt'?[.02,.92]:dev==='trapatt'?[.03,.97]:[0,.9];
+ parts=parts.filter(p=>p.x>lim[0]&&p.x<lim[1])}
+
+function drawDev(){const d=D[dev],[c,W,H]=fit($('#dv')),ink=col('ink'),mute=col('mute'),mint=col('mint'),mintd=col('mintd'),panel=col('panel'),bg=col('bg'),line=col('line');
+ c.clearRect(0,0,W,H);const L=W<520?34:46,R=W-(W<520?34:46),fy=8,fh=Math.round(H*.26),dy=fy+fh+30,dh=H-dy-8,X=x=>L+x*(R-L);
+ // field strip
+ c.fillStyle=mute;c.font='13px Inter,sans-serif';c.textBaseline='top';c.fillText('Electric field E(x)',L,fy-2);
+ c.beginPath();c.moveTo(X(0),fy+fh);for(let i=0;i<=200;i++){const x=i/200;c.lineTo(X(x),fy+fh-field(x,d)*(fh-14))}c.lineTo(X(1),fy+fh);c.closePath();c.fillStyle=mint;c.fill();c.strokeStyle=mintd;c.lineWidth=2;c.stroke();
+ if(d.bd!==undefined){const eb=dev==='impatt'?.7+.25*d.bd:.95*d.bd,y=fy+fh-eb*(fh-14);c.setLineDash([5,4]);c.strokeStyle=ink;c.lineWidth=1;c.beginPath();c.moveTo(X(0),y);c.lineTo(X(1),y);c.stroke();c.setLineDash([]);c.fillStyle=ink;c.textAlign='right';c.textBaseline='bottom';c.fillText('breakdown',X(1),y-2);c.textAlign='left'}
+ // layers
+ for(const[n,a,b,k]of d.layers){c.fillStyle=k==='c'?panel:k==='n'?(dev==='impatt'&&d.V(u)>d.bd?mint:bg):bg;c.fillRect(X(a),dy,X(b)-X(a),dh)}
+ // trapatt plasma + front
+ if(dev==='trapatt'){const pl=plasma(u);if(pl){c.fillStyle=mint;c.fillRect(X(.1+.8*pl[0]),dy,X(.1+.8*pl[1])-X(.1+.8*pl[0]),dh);
+  for(const p of pdots){if(p.x<pl[0]||p.x>pl[1])continue;const px=X(.1+.8*p.x),py=dy+6+p.y*(dh-12);c.beginPath();c.arc(px,py,2.6,0,TAU);if(p.h){c.strokeStyle=ink;c.lineWidth=1.3;c.stroke()}else{c.fillStyle=ink;c.fill()}}}
+  if(u>=.18&&u<.32){const fx=X(.1+.8*(u-.18)/.14);c.fillStyle=mintd;c.fillRect(fx-3,dy,6,dh);c.fillStyle=ink;c.font='600 13px Inter,sans-serif';c.textBaseline='bottom';c.textAlign=fx>X(.7)?'right':'left';c.fillText('avalanche front →',fx+(fx>X(.7)?-8:8),dy-3);c.textAlign='left';c.font='13px Inter,sans-serif'}}
+ c.strokeStyle=line;c.lineWidth=1;for(const[,a]of d.layers.slice(1)){c.beginPath();c.moveTo(X(a),dy);c.lineTo(X(a),dy+dh);c.stroke()}
+ c.strokeStyle=ink;c.lineWidth=1.5;c.strokeRect(X(0),dy,X(1)-X(0),dh);
+ // particles
+ for(const p of parts){const px=X(p.x),py=dy+p.y*dh;c.beginPath();c.arc(px,py,3,0,TAU);if(p.t==='h'){c.strokeStyle=ink;c.lineWidth=1.4;c.stroke()}else{c.fillStyle=ink;c.fill()}}
+ // labels
+ c.fillStyle=ink;c.textBaseline='bottom';c.font='600 13px Inter,sans-serif';
+ for(const[n,a,b]of d.layers){if(dev==='trapatt'&&u>=.18&&u<.32&&n.startsWith('n ('))continue;const w=X(b)-X(a),t=(W<520&&n.includes('('))?n.split(' (')[0]:n;if(c.measureText(t).width<w+20){c.textAlign='center';c.fillText(t,(X(a)+X(b))/2,dy-3)}}
+ c.textAlign='center';c.textBaseline='middle';c.font='700 18px "Space Grotesk",Inter,sans-serif';
+ const sl=dev==='baritt'?'+':'−',sr=dev==='baritt'?'−':'+';c.fillText(sl,L/2,dy+dh/2);c.fillText(sr,(R+W)/2,dy+dh/2);c.textAlign='left';c.font='13px Inter,sans-serif'}
+
+function drawWave(){const d=D[dev],[c,W,H]=fit($('#wv')),ink=col('ink'),mute=col('mute'),mint=col('mint'),mintd=col('mintd'),panel=col('panel'),line=col('line');
+ c.clearRect(0,0,W,H);const L=W<520?8:12,R=W-8,X=t=>L+t/2*(R-L),gap=22,h1=(H-gap-20)*.5,t1=16,t2=t1+h1+gap,h2=H-t2-4;
+ const yV=v=>t1+h1-(v-d.vr[0])/(d.vr[1]-d.vr[0])*h1,yI=v=>t2+h2-v*(h2-6);
+ // negative-half shading
+ if(dev!=='trapatt'){c.fillStyle=panel;for(let k=0;k<2;k++){c.fillRect(X(k+.5),t1,X(k+1)-X(k+.5),H-t1-4)}}
+ c.fillStyle=mute;c.font='13px Inter,sans-serif';c.textBaseline='bottom';c.fillText(dev==='trapatt'?'Diode voltage':'Diode voltage (RF part)',L,t1-2);c.fillText('Current',L,t2-2);
+ if(dev!=='trapatt'){c.textAlign='right';c.fillText('shaded: V negative',R,t1-2);c.textAlign='left'}
+ c.strokeStyle=line;c.lineWidth=1;c.beginPath();if(dev!=='trapatt'){c.moveTo(L,yV(0));c.lineTo(R,yV(0))}c.moveTo(L,yI(0));c.lineTo(R,yI(0));c.stroke();
+ if(d.bd!==undefined){c.setLineDash([5,4]);c.strokeStyle=ink;c.beginPath();c.moveTo(L,yV(d.bd));c.lineTo(R,yV(d.bd));c.stroke();c.setLineDash([])}
+ const path=(arr,y)=>{c.beginPath();for(let i=0;i<=2*N;i++){const v=arr[i%N],px=X(i/N),py=y(v);i?c.lineTo(px,py):c.moveTo(px,py)}};
+ path(d.Ia,yI);c.lineTo(X(2),yI(0));c.lineTo(X(0),yI(0));c.closePath();c.fillStyle=mint;c.fill();path(d.Ia,yI);c.strokeStyle=mintd;c.lineWidth=2;c.stroke();
+ if(d.Ga){path(d.Ga,v=>yI(v));c.setLineDash([2,3]);c.strokeStyle=ink;c.lineWidth=1.6;c.stroke();c.setLineDash([])}
+ path(d.Va,yV);c.strokeStyle=ink;c.lineWidth=2;c.stroke();
+ for(const k of[0,1]){const px=X(u+k);c.strokeStyle=ink;c.lineWidth=1;c.beginPath();c.moveTo(px,t1);c.lineTo(px,H-4);c.stroke();c.fillStyle=ink;c.beginPath();c.arc(px,yV(d.V(u)),4.5,0,TAU);c.fill();c.fillStyle=mintd;c.beginPath();c.arc(px,yI(d.Ia[Math.floor(u*N)%N]),4.5,0,TAU);c.fill()}}
+
+function stages(){const d=D[dev];$('#stages').innerHTML=d.stages.map((s,i)=>`<li><button data-i="${i}"><strong>${i+1}. ${s[2]}</strong>${s[3]}</button></li>`).join('');$('#meta').innerHTML=d.meta.join('');stg=-1;
+ $('#rLag').textContent=Math.round(d.lag)+'°';$('#rP').textContent=d.P<0?'Delivered':'Absorbed';$('#lgG').style.display=d.Ga?'':'none';
+ $('#lgG').lastChild.textContent=dev==='baritt'?'hole injection':'carrier generation'}
+function mark(){const d=D[dev],i=d.stages.findIndex(s=>u>=s[0]&&u<s[1]);if(i!==stg){stg=i;document.querySelectorAll('#stages button').forEach((b,j)=>b.classList.toggle('on',j===i))}$('#rPh').textContent=Math.floor(u*360)+'°'}
+function jump(i){const d=D[dev],n=d.stages.length;i=(i+n)%n;const target=d.stages[i][0]+.001;parts=[];
+ // pre-run so carriers from the previous stage are present
+ u=(target-.5+1)%1;for(let k=0;k<250;k++){const du=.5/250;u=(u+du)%1;step(du)}u=target;draw()}
+function draw(){drawDev();drawWave();mark()}
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(playing){const du=dt*spd;u=(u+du)%1;step(du)}draw();requestAnimationFrame(loop)}
+
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{dev=b.dataset.d;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));parts=[];u=0;stages();jump(0)}));
+$('#stages').addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i)});
+$('#play').addEventListener('click',()=>{playing=!playing;$('#play').textContent=playing?'Pause':'Play'});
+$('#prev').addEventListener('click',()=>jump((stg<0?0:stg)-1));
+$('#next').addEventListener('click',()=>jump((stg<0?0:stg)+1));
+$('#spd').addEventListener('input',e=>spd=+e.target.value);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')jump(stg+1);if(e.key==='ArrowLeft')jump(stg-1)});
+$('#play').textContent=playing?'Pause':'Play';
+stages();jump(0);requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

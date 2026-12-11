@@ -1,0 +1,10 @@
+# Personal / unused files kept locally, not for the repo
+_not_for_git/
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/
+*.tmp
+~$*

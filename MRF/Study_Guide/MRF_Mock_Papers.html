@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC305 MRF: Mock End-Term Papers (Sets A, B, C)</title>
+<style>
+  :root { --ink:#1b1b1b; --muted:#555; --rule:#999; --bg:#fafaf7; --key:#f1f5ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#e9e9e4; color:var(--ink); font-family:"Times New Roman", Georgia, serif; font-size:16px; line-height:1.5; }
+  nav { position:sticky; top:0; z-index:5; background:#222; color:#fff; padding:8px 16px; font-family:system-ui, sans-serif; font-size:14px; display:flex; gap:16px; flex-wrap:wrap; }
+  nav a { color:#fff; text-decoration:none; opacity:.85; } nav a:hover { opacity:1; text-decoration:underline; }
+  .paper { background:var(--bg); max-width:860px; margin:24px auto; padding:48px 56px; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .hdr { display:flex; justify-content:space-between; font-style:italic; }
+  .center { text-align:center; font-weight:bold; }
+  .meta { display:flex; justify-content:space-between; margin:6px 0; }
+  .title { font-weight:bold; letter-spacing:.3px; }
+  .note { border:1px solid var(--ink); padding:4px 10px; margin:10px 0 18px; font-style:italic; }
+  .note b { font-style:italic; }
+  .set { display:inline-block; border:1.5px solid var(--ink); padding:0 8px; font-weight:bold; font-style:normal; }
+  .qr { display:grid; grid-template-columns:44px 1fr 118px; gap:0 10px; margin:12px 0 4px; }
+  .qn { font-weight:bold; }
+  .qm { text-align:right; font-size:14px; white-space:nowrap; }
+  .sub { margin:2px 0 2px 22px; }
+  .eq { text-align:center; margin:6px 0; font-style:italic; }
+  .figs { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:8px 32px; margin:8px 0 14px; }
+  figure { margin:0; text-align:center; }
+  figcaption { font-size:15px; }
+  svg.sch { max-width:100%; height:auto; font-family:"Times New Roman", Georgia, serif; }
+  svg.sch polyline, svg.sch rect.o, svg.sch polygon.o, svg.sch circle.o { fill:none; stroke:var(--ink); stroke-width:1.4; stroke-linejoin:round; }
+  svg.sch circle.o { fill:var(--bg); }
+  svg.sch .f { fill:var(--ink); stroke:var(--ink); stroke-width:1.2; }
+  svg.sch text.t { fill:var(--ink); stroke:none; }
+  .foot { text-align:center; margin-top:28px; color:var(--muted); }
+  details.key { background:var(--key); border:1px dashed #7a9; padding:10px 16px; margin-top:28px; font-family:system-ui, sans-serif; font-size:14px; line-height:1.55; }
+  details.key summary { cursor:pointer; font-weight:600; }
+  details.key li { margin:5px 0; }
+  @media (max-width:640px) {
+    .paper { padding:24px 16px; margin:12px 0; }
+    .qr { grid-template-columns:38px 1fr; } .qm { grid-column:2; text-align:right; }
+  }
+  @media print {
+    body { background:#fff; } nav { display:none; }
+    .paper { box-shadow:none; margin:0; max-width:none; padding:24px 32px; page-break-after:always; }
+    figure, .qr { break-inside:avoid; }
+    details.key { page-break-before:always; }
+    details.key:not([open]) { display:none; }
+  }
+</style>
+
+</head>
+<body>
+<nav>
+  <strong>EC305 Mock Papers</strong>
+  <a href="#A">Set A</a><a href="#B">Set B</a><a href="#C">Set C</a>
+  <span style="opacity:.6">Answer keys are collapsed at the end of each set. Closed keys don't print.</span>
+</nav>
+
+<!-- ============================ SET A ============================ -->
+<section class="paper" id="A">
+  <div class="hdr"><span>Total No. of Pages: 02</span><span>Roll No. ____________</span></div>
+  <div class="center">FIFTH SEMESTER</div>
+  <div class="center">B.Tech. (ECE)</div>
+  <div class="meta"><span class="title">END TERM EXAMINATION (MOCK) <span class="set">SET A</span></span><span class="title"><i>Nov/Dec 2026</i></span></div>
+  <div class="meta"><span class="title">Course Code: EC305</span><span class="title">Course Title: Microwave and RF Communication</span></div>
+  <div class="meta"><b><i>Time: 3 Hours</i></b><b><i>Max. Marks: 40</i></b></div>
+  <div class="note"><b>Note:</b> 1. Question 1 is <b>compulsory</b>.<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. Answer any <b>THREE</b> questions from the remaining questions.<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. Take e/m = 1.759 × 10<sup>11</sup> C/kg and v<sub>0</sub> = 0.593 × 10<sup>6</sup>√V<sub>0</sub> m/s. Assume suitable missing data, if any.</div>
+
+  <div class="qr"><div class="qn">1[a]</div><div class="qt">The return loss measured at a port of a microwave component in a 50 Ω system is 14 dB. Find the magnitude of the reflection coefficient, the VSWR and the mismatch loss.</div><div class="qm">[2][CO1][L3]</div></div>
+  <div class="qr"><div class="qn">1[b]</div><div class="qt">Justify the statement: "The directivity of a two-hole directional coupler is a sensitive function of frequency."</div><div class="qm">[2][CO2][L2]</div></div>
+  <div class="qr"><div class="qn">1[c]</div><div class="qt">An electron beam is accelerated through 2.5 kV and passes a cavity gap of 1.5 mm at 8 GHz. Determine the beam velocity, the gap transit angle and the beam coupling coefficient.</div><div class="qm">[2][CO3][L3]</div></div>
+  <div class="qr"><div class="qn">1[d]</div><div class="qt">Differentiate IMPATT and TRAPATT diodes in terms of operating principle, frequency, efficiency and noise.</div><div class="qm">[2][CO4][L2]</div></div>
+  <div class="qr"><div class="qn">1[e]</div><div class="qt">An antenna has a directivity of 8 dBi and a radiation efficiency of 90%. If 10 W is fed to it, find its gain in dBi, the radiated power and the maximum radiation intensity.</div><div class="qm">[2][CO5][L3]</div></div>
+
+  <div class="qr"><div class="qn">2[a]</div><div class="qt">Derive the S-matrix of a Magic Tee (ports 1 and 2 collinear, port 3 = H-arm, port 4 = E-arm). If 40 mW is fed into the E-arm with all other ports matched, find the power and relative phase at ports 1 and 2.</div><div class="qm">[3][CO2][L3]</div></div>
+  <div class="qr"><div class="qn">2[b]</div><div class="qt">A three-port circulator has an insertion loss of 1 dB, isolation of 30 dB and VSWR of 1.2 at all ports. Write its S-matrix. If 200 mW is fed at port 1 with the others matched, find the power at ports 2 and 3 and the reflected power.</div><div class="qm">[3][CO2][L3]</div></div>
+  <div class="qr"><div class="qn">2[c]</div><div class="qt">A two-cavity klystron amplifier has V<sub>0</sub> = 1200 V, I<sub>0</sub> = 28 mA, f = 8 GHz, gap spacing d = 1 mm in either cavity, spacing between cavities L = 4 cm and effective shunt impedance R<sub>sh</sub> = 40 kΩ (beam loading neglected). Determine (i) the input gap voltage for maximum output voltage, (ii) the voltage gain in dB.</div><div class="qm">[4][CO3][L3]</div></div>
+
+  <div class="qr"><div class="qn">3[a]</div><div class="qt">Draw the Applegate diagram of a reflex klystron and explain bunching. State the condition on the round-trip transit time for oscillation and explain why the 1¾ mode is commonly used.</div><div class="qm">[3][CO3][L2]</div></div>
+  <div class="qr"><div class="qn">3[b]</div><div class="qt">A reflex klystron operates at 9 GHz with V<sub>0</sub> = 600 V and repeller space L = 1 mm. Find the repeller voltage V<sub>r</sub> required for the n = 2 (1¾) mode.</div><div class="qm">[4][CO3][L3]</div></div>
+  <div class="qr"><div class="qn">3[c]</div><div class="qt">A cylindrical magnetron has V<sub>0</sub> = 26 kV, I<sub>0</sub> = 27 A, B<sub>0</sub> = 0.336 Wb/m², a = 5 cm and b = 10 cm. Calculate (i) the cyclotron angular frequency, (ii) the Hull cut-off voltage for B<sub>0</sub>, (iii) the cut-off magnetic flux density for V<sub>0</sub>.</div><div class="qm">[3][CO3][L3]</div></div>
+
+  <div class="qr"><div class="qn">4[a]</div><div class="qt">Explain the transferred-electron effect in n-type GaAs using the two-valley model (Ridley–Watkins–Hilsum theory). Why does this give a negative differential resistance, and what conditions must the material satisfy?</div><div class="qm">[4][CO4][L2]</div></div>
+  <div class="qr"><div class="qn">4[b]</div><div class="qt">A GaAs Gunn diode has length 10 μm, doping n<sub>0</sub> = 2 × 10<sup>15</sup> cm<sup>−3</sup> and drift velocity 10<sup>7</sup> cm/s. Find the natural (transit-time) frequency and the current density, and state with reason the mode of operation.</div><div class="qm">[3][CO4][L3]</div></div>
+  <div class="qr"><div class="qn">4[c]</div><div class="qt">An IMPATT diode operates at 100 V and 200 mA with an efficiency of 12%. The drift length is 2 μm and the saturated drift velocity is 10<sup>5</sup> m/s. Find the RF output power and the operating frequency.</div><div class="qm">[3][CO4][L3]</div></div>
+
+  <div class="qr"><div class="qn">5[a]</div><div class="qt">Define directivity, power gain and half-power beamwidth of an antenna. How are directivity and gain related?</div><div class="qm">[2][CO5][L2]</div></div>
+  <div class="qr"><div class="qn">5[b]</div><div class="qt">The radiation intensity of an antenna is U = B<sub>0</sub> cos²θ for 0 ≤ θ ≤ π/2, 0 ≤ φ ≤ 2π, and zero elsewhere. Find the exact directivity (numeric and dB) and the elevation-plane half-power beamwidth.</div><div class="qm">[3][CO5][L3]</div></div>
+  <div class="qr"><div class="qn">5[c]</div><div class="qt">Design a rectangular microstrip patch antenna on FR-4 (ε<sub>r</sub> = 4.4, h = 1.6 mm) to resonate at 5.8 GHz. Find W, ε<sub>eff</sub>, ΔL and L. Name two feeding methods and one drawback of each.</div><div class="qm">[5][CO5][L5]</div></div>
+
+  <div class="foot">*********************** END ***********************</div>
+
+  <details class="key"><summary>Answer key: Set A (final values and key points)</summary><ul>
+    <li><b>1[a]</b> |Γ| = 10<sup>−14/20</sup> = 0.20; VSWR = (1+0.2)/(1−0.2) = 1.50; mismatch loss = −10 log(1 − |Γ|²) = 0.18 dB.</li>
+    <li><b>1[b]</b> The two holes are λ<sub>g</sub>/4 apart, so the backward waves cancel only where the path difference is exactly λ<sub>g</sub>/2. Away from the design frequency the spacing is no longer λ<sub>g</sub>/4, cancellation is incomplete, the isolated-port power rises and directivity falls quickly. Multi-hole (binomial or Chebyshev) couplers widen the bandwidth.</li>
+    <li><b>1[c]</b> v<sub>0</sub> = 2.97 × 10<sup>7</sup> m/s; θ<sub>g</sub> = ωd/v<sub>0</sub> = 2.54 rad; β<sub>i</sub> = sin(θ<sub>g</sub>/2)/(θ<sub>g</sub>/2) = 0.75.</li>
+    <li><b>1[d]</b> IMPATT: avalanche plus transit-time delay giving a 180° phase shift; higher frequency (about 3–100 GHz); efficiency about 5–15%; very noisy. TRAPATT: trapped-plasma, anomalous mode; lower frequency (about 1–10 GHz); higher efficiency (20–60%); noise figure even higher; needs large-current pulsing.</li>
+    <li><b>1[e]</b> D = 10<sup>0.8</sup> = 6.31; G = ηD = 5.68, which is 7.54 dBi (8 + 10 log 0.9). P<sub>rad</sub> = ηP<sub>in</sub> = 9 W. U<sub>max</sub> = D·P<sub>rad</sub>/4π = 4.52 W/sr.</li>
+    <li><b>2[a]</b> [S] = (1/√2)[[0,0,1,1],[0,0,1,−1],[1,1,0,0],[1,−1,0,0]] (from symmetry, reciprocity, S<sub>33</sub> = S<sub>44</sub> = 0, S<sub>34</sub> = 0 and unitarity). E-arm input: 20 mW at each of ports 1 and 2, 180° out of phase. No power reaches port 3.</li>
+    <li><b>2[b]</b> |S<sub>ii</sub>| = (1.2−1)/(1.2+1) = 0.091; S<sub>21</sub> = S<sub>32</sub> = S<sub>13</sub> = 10<sup>−1/20</sup> = 0.891; S<sub>31</sub> = S<sub>12</sub> = S<sub>23</sub> = 10<sup>−30/20</sup> = 0.0316. P<sub>2</sub> = 158.9 mW; P<sub>3</sub> = 0.2 mW; P<sub>refl</sub> = 1.65 mW.</li>
+    <li><b>2[c]</b> v<sub>0</sub> = 2.054 × 10<sup>7</sup> m/s; θ<sub>g</sub> = 2.447 rad, so β<sub>0</sub> = 0.769; θ<sub>0</sub> = ωL/v<sub>0</sub> = 97.9 rad. (i) X = β<sub>0</sub>V<sub>1</sub>θ<sub>0</sub>/(2V<sub>0</sub>) = 1.841, so V<sub>1</sub> = 58.7 V. (ii) R<sub>0</sub> = V<sub>0</sub>/I<sub>0</sub> = 42.86 kΩ; A<sub>v</sub> = β<sub>0</sub>²θ<sub>0</sub>J<sub>1</sub>(X)R<sub>sh</sub>/(X·R<sub>0</sub>) = 17.1, which is 24.6 dB.</li>
+    <li><b>3[a]</b> Electrons returned by the repeller bunch around the electron that crossed the gap at zero gap voltage going negative. Oscillation requires T′ = (n − ¼)T, that is ωT′ = 2πn − π/2. The 1¾ mode (n = 2) balances power output against repeller voltage and gives the best practical efficiency.</li>
+    <li><b>3[b]</b> V<sub>0</sub>/(V<sub>r</sub>+V<sub>0</sub>)² = (e/m)(2πn − π/2)²/(8ω²L²), so V<sub>r</sub> = 250 V (about 249.6 V).</li>
+    <li><b>3[c]</b> ω<sub>c</sub> = eB<sub>0</sub>/m = 5.91 × 10<sup>10</sup> rad/s (f<sub>c</sub> = 9.40 GHz). V<sub>0c</sub> = (e/8m)B<sub>0</sub>²b²(1 − a²/b²)² = 13.96 MV. B<sub>0c</sub> = √(8V<sub>0</sub>m/e)/[b(1 − a²/b²)] = 14.5 mWb/m². Since B<sub>0</sub> &gt; B<sub>0c</sub>, electrons do not reach the anode, so the magnetron operates.</li>
+    <li><b>4[a]</b> GaAs has a lower Γ valley (m* = 0.068m<sub>0</sub>, high mobility) and an upper L valley 0.36 eV above it (m* = 1.2m<sub>0</sub>, low mobility). Above about 3.2 kV/cm electrons transfer to the upper valley, so average drift velocity falls as the field rises, which is negative differential mobility. Conditions: the valley separation must be well above kT (0.026 eV) and below the band gap (1.43 eV); the upper valley needs higher effective mass and lower mobility.</li>
+    <li><b>4[b]</b> f = v<sub>d</sub>/L = 10 GHz. J = qn<sub>0</sub>v<sub>d</sub> = 3200 A/cm². n<sub>0</sub>L = 2 × 10<sup>12</sup> cm<sup>−2</sup>, which is above 10<sup>12</sup>, so domains form and the diode runs in the transit-time (Gunn domain) mode.</li>
+    <li><b>4[c]</b> P<sub>dc</sub> = 20 W, so P<sub>RF</sub> = 2.4 W; f = v<sub>d</sub>/(2L) = 25 GHz.</li>
+    <li><b>5[a]</b> D = U<sub>max</sub>/U<sub>avg</sub> = 4πU<sub>max</sub>/P<sub>rad</sub>. G = 4πU<sub>max</sub>/P<sub>in</sub> = η·D. HPBW is the angular width between the −3 dB points of the main lobe.</li>
+    <li><b>5[b]</b> P<sub>rad</sub> = B<sub>0</sub>∫∫cos²θ sinθ dθ dφ = 2πB<sub>0</sub>/3, so D = 4π/(2π/3) = 6 (7.78 dB). cos²θ = 0.5 at θ = 45°, so HPBW = 90°.</li>
+    <li><b>5[c]</b> W = (c/2f)√(2/(ε<sub>r</sub>+1)) = 15.74 mm; ε<sub>eff</sub> = 3.84; ΔL = 0.72 mm; L = c/(2f√ε<sub>eff</sub>) − 2ΔL = 11.75 mm. Feeds: microstrip-line or inset (spurious feed radiation), coaxial probe (hard to fabricate, inductive in thick substrates), aperture-coupled (multilayer and complex), proximity-coupled (alignment-critical).</li>
+  </ul></details>
+</section>
+
+<!-- ============================ SET B ============================ -->
+<section class="paper" id="B">
+  <div class="hdr"><span>Total No. of Pages: 02</span><span>Roll No. ____________</span></div>
+  <div class="center">FIFTH SEMESTER</div>
+  <div class="center">B.Tech. (ECE)</div>
+  <div class="meta"><span class="title">END TERM EXAMINATION (MOCK) <span class="set">SET B</span></span><span class="title"><i>Nov/Dec 2026</i></span></div>
+  <div class="meta"><span class="title">Course Code: EC305</span><span class="title">Course Title: Microwave and RF Communication</span></div>
+  <div class="meta"><b><i>Time: 3 Hours</i></b><b><i>Max. Marks: 40</i></b></div>
+  <div class="note"><b>Note:</b> 1. Question 1 is <b>compulsory</b>.<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. Answer any <b>THREE</b> questions from the remaining questions.<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. Take e/m = 1.759 × 10<sup>11</sup> C/kg and v<sub>0</sub> = 0.593 × 10<sup>6</sup>√V<sub>0</sub> m/s. Assume suitable missing data, if any.</div>
+
+  <div class="qr"><div class="qn">1[a]</div><div class="qt">A 50 Ω lossless line is terminated in Z<sub>L</sub> = 100 + j50 Ω. Find the load reflection coefficient, the VSWR and the return loss.</div><div class="qm">[2][CO1][L3]</div></div>
+  <div class="qr"><div class="qn">1[b]</div><div class="qt">How does a tuning screw in a rectangular waveguide behave as a capacitive or inductive element depending on its depth of penetration?</div><div class="qm">[2][CO2][L2]</div></div>
+  <div class="qr"><div class="qn">1[c]</div><div class="qt">Define the bunching parameter X of a two-cavity klystron. Why is X = 1.841 taken as the optimum value?</div><div class="qm">[2][CO3][L2]</div></div>
+  <div class="qr"><div class="qn">1[d]</div><div class="qt">An abrupt-junction varactor has C<sub>j0</sub> = 2 pF and V<sub>bi</sub> = 0.7 V. Find its capacitance at a reverse bias of 4 V and the resonant frequency with a 1 nH inductor.</div><div class="qm">[2][CO4][L3]</div></div>
+  <div class="qr"><div class="qn">1[e]</div><div class="qt">A half-wave dipole carries a peak current of 2 A at its feed point. Find the radiated power and its directivity in dBi.</div><div class="qm">[2][CO5][L3]</div></div>
+
+  <div class="qr"><div class="qn">2[a]</div><div class="qt">Show that it is impossible to construct a three-port network that is lossless, reciprocal and matched at all ports. Which property does a circulator give up?</div><div class="qm">[3][CO1][L4]</div></div>
+  <div class="qr"><div class="qn">2[b]</div><div class="qt">A lossless directional coupler has a coupling factor of 15 dB and a directivity of 30 dB. If 80 W is fed to the input port, calculate the power at the coupled, isolated and through ports.</div><div class="qm">[3][CO2][L3]</div></div>
+  <div class="qr"><div class="qn">2[c]</div><div class="qt">Explain the construction of an H-plane Tee and derive its S-matrix. Show that a signal fed into the H-arm divides equally and in phase between the collinear arms. Give two applications.</div><div class="qm">[4][CO2][L3]</div></div>
+
+  <div class="qr"><div class="qn">3[a]</div><div class="qt">Explain velocity modulation in a two-cavity klystron and derive the expression for the bunching parameter X.</div><div class="qm">[4][CO3][L3]</div></div>
+  <div class="qr"><div class="qn">3[b]</div><div class="qt">A reflex klystron runs at V<sub>0</sub> = 400 V and I<sub>0</sub> = 20 mA in the n = 2 mode. Find the maximum electronic efficiency and the corresponding RF output power. (J<sub>1</sub>(2.408) = 0.518)</div><div class="qm">[3][CO3][L3]</div></div>
+  <div class="qr"><div class="qn">3[c]</div><div class="qt">Why are slow-wave structures needed in a TWT? A helix has diameter 2 mm and pitch 0.5 mm. Find the axial phase velocity and the beam voltage for synchronism. If the gain parameter C = 0.025 and the circuit length N = 40 wavelengths, estimate the TWT power gain.</div><div class="qm">[3][CO3][L3]</div></div>
+
+  <div class="qr"><div class="qn">4[a]</div><div class="qt">A PIN diode is used as a shunt switch across a 50 Ω line at 4 GHz. R<sub>f</sub> = 1 Ω (forward bias), R<sub>r</sub> = 2 Ω and C<sub>j</sub> = 0.1 pF (reverse bias). Find the insertion loss in the ON and OFF states and state which is the "isolation" state.</div><div class="qm">[4][CO4][L3]</div></div>
+  <div class="qr"><div class="qn">4[b]</div><div class="qt">Draw the I–V characteristic of a tunnel diode and explain each region using energy-band diagrams.</div><div class="qm">[3][CO4][L2]</div></div>
+  <div class="qr"><div class="qn">4[c]</div><div class="qt">What is the LSA mode? A GaAs diode with n<sub>0</sub> = 10<sup>15</sup> cm<sup>−3</sup> is placed in a cavity tuned to 20 GHz. Can it work in the LSA mode? Justify.</div><div class="qm">[3][CO4][L3]</div></div>
+
+  <div class="qr"><div class="qn">5[a]</div><div class="qt">Explain radiation pattern (major lobe, minor lobes, nulls) and antenna bandwidth with a neat sketch.</div><div class="qm">[2][CO5][L2]</div></div>
+  <div class="qr"><div class="qn">5[b]</div><div class="qt">Compare a half-wave dipole and a quarter-wave monopole on an infinite ground plane (radiation resistance, directivity, pattern). A λ/4 monopole at 300 MHz carries 1 A peak. Find its physical length and radiated power.</div><div class="qm">[3][CO5][L3]</div></div>
+  <div class="qr"><div class="qn">5[c]</div><div class="qt">Design a rectangular patch antenna on Rogers RO4003 (ε<sub>r</sub> = 3.38, h = 1.524 mm) for 3.5 GHz (5G n78). Find W, ε<sub>eff</sub>, ΔL and L, and explain how an inset feed achieves a 50 Ω match.</div><div class="qm">[5][CO5][L5]</div></div>
+
+  <div class="foot">*********************** END ***********************</div>
+
+  <details class="key"><summary>Answer key: Set B (final values and key points)</summary><ul>
+    <li><b>1[a]</b> Γ = (Z<sub>L</sub>−Z<sub>0</sub>)/(Z<sub>L</sub>+Z<sub>0</sub>) = 0.447∠26.6°; VSWR = 2.62; RL = 6.99 dB.</li>
+    <li><b>1[b]</b> A shallow screw (depth &lt; λ/4) stores E-field energy and acts as a shunt capacitance. At about λ/4 it is series-resonant. Deeper than that, current flowing along the screw dominates and it acts inductively.</li>
+    <li><b>1[c]</b> X = β<sub>i</sub>V<sub>1</sub>θ<sub>0</sub>/(2V<sub>0</sub>). The fundamental beam current is 2I<sub>0</sub>J<sub>1</sub>(X), which peaks at X = 1.841 (J<sub>1</sub> = 0.582). That gives the maximum output current and power.</li>
+    <li><b>1[d]</b> C<sub>j</sub> = 2/√(1 + 4/0.7) = 0.772 pF; f<sub>0</sub> = 1/(2π√(LC)) = 5.73 GHz.</li>
+    <li><b>1[e]</b> P = ½I²R<sub>r</sub> = ½·4·73 = 146 W; D = 1.64, which is 2.15 dBi.</li>
+    <li><b>2[a]</b> Matched gives S<sub>ii</sub> = 0, and reciprocal gives S<sub>ij</sub> = S<sub>ji</sub>. Unitarity then requires |S<sub>12</sub>|²+|S<sub>13</sub>|² = 1 (and likewise for the other ports) and S<sub>13</sub>*S<sub>23</sub> = S<sub>12</sub>*S<sub>32</sub> = S<sub>21</sub>*S<sub>31</sub> = 0. So at least two of the three transmission terms are zero, which contradicts the unit-sum equations. A circulator gives up reciprocity (it uses a ferrite).</li>
+    <li><b>2[b]</b> P<sub>c</sub> = 80·10<sup>−1.5</sup> = 2.53 W; P<sub>iso</sub> = P<sub>c</sub>·10<sup>−3</sup> = 2.53 mW; P<sub>through</sub> = 77.47 W.</li>
+    <li><b>2[c]</b> Rectangular guide with a side arm in the plane of the H-field (port 3 = H-arm). From symmetry, S<sub>33</sub> = 0 (matched H-arm) and unitarity: [S] = [[½, −½, 1/√2],[−½, ½, 1/√2],[1/√2, 1/√2, 0]]. Input a<sub>3</sub> gives b<sub>1</sub> = b<sub>2</sub> = a<sub>3</sub>/√2: equal power, in phase. Applications: in-phase power divider and combiner, antenna array feed, balanced mixers.</li>
+    <li><b>3[a]</b> Electrons leave the buncher gap with v(t) = v<sub>0</sub>[1 + (β<sub>i</sub>V<sub>1</sub>/2V<sub>0</sub>) sin(ωt<sub>1</sub> − θ<sub>g</sub>/2)]. Arrival time at the catcher: t<sub>2</sub> = t<sub>1</sub> + L/v(t<sub>1</sub>). Expanding to first order gives ωt<sub>2</sub> = ωt<sub>1</sub> + θ<sub>0</sub> − X sin(ωt<sub>1</sub> − θ<sub>g</sub>/2), with X = β<sub>i</sub>V<sub>1</sub>θ<sub>0</sub>/(2V<sub>0</sub>) and θ<sub>0</sub> = ωL/v<sub>0</sub>.</li>
+    <li><b>3[b]</b> η<sub>max</sub> = 2X′J<sub>1</sub>(X′)/(2πn − π/2) = 2(2.408)(0.518)/11.0 = 22.7%. P<sub>dc</sub> = 8 W, so P<sub>out</sub> = 1.82 W.</li>
+    <li><b>3[c]</b> The beam (about 0.1c) must travel in step with the RF wave, so the wave's axial velocity has to be slowed. v<sub>p</sub> = c·p/√(p² + (πd)²) = 2.38 × 10<sup>7</sup> m/s (0.079c). V<sub>0</sub> = (v<sub>p</sub>/0.593 × 10<sup>6</sup>)² ≈ 1.61 kV. A<sub>p</sub> = −9.54 + 47.3CN = 37.8 dB.</li>
+    <li><b>4[a]</b> Shunt IL = 20 log|1 + Z<sub>0</sub>/(2Z<sub>d</sub>)|. ON (forward): Z<sub>d</sub> = 1 Ω, so IL = 28.3 dB. This is the isolation (switch "open" to the signal) state. OFF (reverse): Z<sub>d</sub> = 2 − j397.9 Ω, so IL = 0.02 dB (signal passes).</li>
+    <li><b>4[b]</b> Heavy doping makes a very thin depletion layer, so carriers tunnel. Regions: zero bias; small forward bias (tunnelling current rises to I<sub>p</sub>); band overlap shrinking (current falls, giving negative resistance between V<sub>p</sub> and V<sub>v</sub>); no overlap (valley current); then normal diffusion current. Reverse bias: large tunnelling current.</li>
+    <li><b>4[c]</b> LSA = limited space-charge accumulation. The field swings above and below threshold faster than domains can form, so the bulk negative resistance is used directly. Condition: 2 × 10<sup>4</sup> &lt; n<sub>0</sub>/f &lt; 2 × 10<sup>5</sup> s·cm<sup>−3</sup>. Here n<sub>0</sub>/f = 5 × 10<sup>4</sup>, so LSA operation is possible.</li>
+    <li><b>5[a]</b> Sketch a polar or rectangular pattern showing the main lobe, side lobes, back lobe, nulls, HPBW and FNBW. Bandwidth is the frequency range over which a parameter (impedance or VSWR &lt; 2, pattern, gain) stays within spec, quoted as a percentage or a ratio.</li>
+    <li><b>5[b]</b> Dipole: R<sub>r</sub> = 73 Ω, D = 1.64 (2.15 dBi), figure-of-eight pattern. Monopole: R<sub>r</sub> = 36.5 Ω, D = 3.28 (5.16 dBi), upper half-space only (image theory). λ = 1 m, so length = 25 cm. P = ½·1²·36.5 = 18.25 W.</li>
+    <li><b>5[c]</b> W = 28.96 mm; ε<sub>eff</sub> = 3.12; ΔL = 0.73 mm; L = 22.80 mm. Input resistance falls as about cos²(πy<sub>0</sub>/L) moving inward from the radiating edge. The feed is inset to depth y<sub>0</sub> where R<sub>in</sub> = 50 Ω (the edge value is about 200–300 Ω).</li>
+  </ul></details>
+</section>
+
+<!-- ============================ SET C ============================ -->
+<section class="paper" id="C">
+  <div class="hdr"><span>Total No. of Pages: 02</span><span>Roll No. ____________</span></div>
+  <div class="center">FIFTH SEMESTER</div>
+  <div class="center">B.Tech. (ECE)</div>
+  <div class="meta"><span class="title">END TERM EXAMINATION (MOCK) <span class="set">SET C</span></span><span class="title"><i>Nov/Dec 2026</i></span></div>
+  <div class="meta"><span class="title">Course Code: EC305</span><span class="title">Course Title: Microwave and RF Communication</span></div>
+  <div class="meta"><b><i>Time: 3 Hours</i></b><b><i>Max. Marks: 40</i></b></div>
+  <div class="note"><b>Note:</b> 1. Question 1 is <b>compulsory</b>.<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. Answer any <b>THREE</b> questions from the remaining questions.<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. Take e/m = 1.759 × 10<sup>11</sup> C/kg. Assume suitable missing data, if any.</div>
+
+  <div class="qr"><div class="qn">1[a]</div><div class="qt">A two-port has S<sub>11</sub> = 0.1∠0°, S<sub>22</sub> = 0.2∠0°, S<sub>12</sub> = S<sub>21</sub> = 0.8∠90°. Is it reciprocal? Is it lossless? Find the return loss at port 1 and the insertion loss.</div><div class="qm">[2][CO1][L3]</div></div>
+  <div class="qr"><div class="qn">1[b]</div><div class="qt">State the attenuation formula of a precision rotary-vane attenuator and find the attenuation when the centre vane is rotated by 30° and by 60°.</div><div class="qm">[2][CO2][L3]</div></div>
+  <div class="qr"><div class="qn">1[c]</div><div class="qt">Why do conventional grid tubes fail at microwave frequencies? List any three limitations.</div><div class="qm">[2][CO3][L2]</div></div>
+  <div class="qr"><div class="qn">1[d]</div><div class="qt">A GaAs Gunn diode is 20 μm long with n<sub>0</sub> = 10<sup>15</sup> cm<sup>−3</sup> and v<sub>d</sub> = 10<sup>7</sup> cm/s. Find the transit-time frequency and the current density.</div><div class="qm">[2][CO4][L3]</div></div>
+  <div class="qr"><div class="qn">1[e]</div><div class="qt">An antenna has half-power beamwidths of 20° and 30° in the two principal planes. Estimate its directivity (numeric and dBi).</div><div class="qm">[2][CO5][L3]</div></div>
+
+  <div class="qr"><div class="qn">2[a]</div><div class="qt">Explain Faraday rotation in a ferrite. With a neat diagram explain the working of a Faraday-rotation isolator and write its ideal S-matrix.</div><div class="qm">[3][CO2][L2]</div></div>
+  <div class="qr"><div class="qn">2[b]</div><div class="qt">Explain the hybrid ring (rat-race) junction. Write its ideal S-matrix and state its similarity to and difference from a Magic Tee.</div><div class="qm">[3][CO2][L2]</div></div>
+  <div class="qr"><div class="qn">2[c]</div><div class="qt">A four-port network has the scattering matrix below (blank entries are zero).
+    <div class="eq">S<sub>11</sub> = 0.2∠90°, S<sub>12</sub> = S<sub>21</sub> = 0.5∠45°, S<sub>13</sub> = S<sub>31</sub> = 0.5∠45°,<br>S<sub>24</sub> = S<sub>42</sub> = 0.4∠−45°, S<sub>34</sub> = S<sub>43</sub> = 0.6∠−45°</div>
+    (i) Is the network lossless? (ii) Is it reciprocal? (iii) Find the return loss at port 1 with all other ports matched. (iv) Find the insertion loss and phase delay from port 2 to port 4. (v) Find the reflection coefficient at port 1 when port 3 is short-circuited and the others are matched.</div><div class="qm">[4][CO1][L4]</div></div>
+
+  <div class="qr"><div class="qn">3[a]</div><div class="qt">Explain the working of a cylindrical cavity magnetron. Why is it operated in the π-mode, and how do strapping and the Hartree condition help?</div><div class="qm">[3][CO3][L2]</div></div>
+  <div class="qr"><div class="qn">3[b]</div><div class="qt">An 8-cavity magnetron has V<sub>0</sub> = 22 kV, I<sub>0</sub> = 30 A, B<sub>0</sub> = 0.3 Wb/m², a = 3 cm and b = 6 cm. Calculate (i) the cyclotron frequency, (ii) the Hull cut-off voltage, (iii) the cut-off flux density, (iv) the phase shift between adjacent cavities in the π-mode.</div><div class="qm">[4][CO3][L3]</div></div>
+  <div class="qr"><div class="qn">3[c]</div><div class="qt">Compare a multi-cavity klystron with a TWT in terms of interaction, bandwidth, gain and typical applications.</div><div class="qm">[3][CO3][L2]</div></div>
+
+  <div class="qr"><div class="qn">4[a]</div><div class="qt">How is plasma trapped in a TRAPATT diode? Why is its operating frequency lower than that of an IMPATT? Give its merits and demerits.</div><div class="qm">[3][CO4][L2]</div></div>
+  <div class="qr"><div class="qn">4[b]</div><div class="qt">Explain the construction of a PIN diode and its use as a microwave switch, attenuator and phase shifter. Why does the intrinsic layer matter?</div><div class="qm">[4][CO4][L2]</div></div>
+  <div class="qr"><div class="qn">4[c]</div><div class="qt">State the Manley–Rowe relations. A varactor parametric up-converter has f<sub>s</sub> = 2 GHz and f<sub>p</sub> = 10 GHz. Find the output frequency and the maximum power gain. What idler frequency would a negative-resistance parametric amplifier use?</div><div class="qm">[3][CO4][L3]</div></div>
+
+  <div class="qr"><div class="qn">5[a]</div><div class="qt">Explain the radiation mechanism of an antenna with a neat sketch (flared two-wire line or dipole).</div><div class="qm">[2][CO5][L2]</div></div>
+  <div class="qr"><div class="qn">5[b]</div><div class="qt">The normalised radiation intensity of an antenna is U = sinθ for 0 ≤ θ ≤ π, 0 ≤ φ ≤ 2π. Find the exact directivity (numeric and dB) and the half-power beamwidth.</div><div class="qm">[3][CO5][L3]</div></div>
+  <div class="qr"><div class="qn">5[c]</div><div class="qt">Design a rectangular microstrip patch on RT/duroid 5880 (ε<sub>r</sub> = 2.2, h = 0.794 mm) for an X-band radar at 9.5 GHz. Find W, ε<sub>eff</sub>, ΔL and L. Why does a thicker, lower-ε<sub>r</sub> substrate increase bandwidth and efficiency?</div><div class="qm">[5][CO5][L5]</div></div>
+
+  <div class="foot">*********************** END ***********************</div>
+
+  <details class="key"><summary>Answer key: Set C (final values and key points)</summary><ul>
+    <li><b>1[a]</b> Reciprocal (S<sub>12</sub> = S<sub>21</sub>). Not lossless: |S<sub>11</sub>|² + |S<sub>21</sub>|² = 0.65, not 1. RL = 20 dB; IL = −20 log 0.8 = 1.94 dB.</li>
+    <li><b>1[b]</b> A = −40 log(cos θ) dB. 30° gives 2.50 dB; 60° gives 12.04 dB.</li>
+    <li><b>1[c]</b> Inter-electrode capacitance and lead inductance; transit-time effect (transit angle comparable to the RF period); gain-bandwidth limitation of resonant circuits; skin-effect and dielectric losses; radiation losses.</li>
+    <li><b>1[d]</b> f = v<sub>d</sub>/L = 5 GHz; J = qn<sub>0</sub>v<sub>d</sub> = 1600 A/cm².</li>
+    <li><b>1[e]</b> D ≈ 41253/(θ<sub>E</sub>θ<sub>H</sub>) = 41253/600 = 68.8, which is 18.4 dBi.</li>
+    <li><b>2[a]</b> A magnetised ferrite rotates the plane of polarisation non-reciprocally: the sense of rotation is fixed by the bias field, not by the direction of travel. Isolator: input rotated 45° passes the output vane. The reflected wave is rotated a further 45° (90° total), lies parallel to the input resistive card, and is absorbed. [S] = [[0,0],[1,0]].</li>
+    <li><b>2[b]</b> Ring circumference 1.5λ<sub>g</sub>, ports spaced λ/4, λ/4, λ/4 and 3λ/4. [S] = (−j/√2)[[0,1,0,1],[1,0,−1,0],[0,−1,0,1],[1,0,1,0]] (one common form). Similarity: both are 4-port 3 dB hybrids giving sum and difference outputs. Difference: the ring is planar (microstrip or stripline) and narrowband; the Magic Tee is a 3-D waveguide junction.</li>
+    <li><b>2[c]</b> (i) Column 1: 0.04 + 0.25 + 0.25 = 0.54, not 1, so the network is lossy. (ii) Symmetric matrix, so reciprocal. (iii) RL = −20 log 0.2 = 13.98 dB. (iv) IL = −20 log 0.4 = 7.96 dB; phase delay = +45°. (v) Γ = S<sub>11</sub> − S<sub>13</sub>S<sub>31</sub> = j0.2 − j0.25 = 0.05∠−90°.</li>
+    <li><b>3[a]</b> Radial DC E-field and axial B make the electrons follow cycloidal paths. They interact with the RF fringing fields of the resonant cavities and form a rotating "spoke" pattern. π-mode: adjacent anode segments are 180° out of phase, which gives the strongest interaction and best mode separation. Strapping links alternate segments to separate the π-mode from neighbouring modes. Hartree condition: the threshold anode voltage for a given B at which spokes synchronise with the RF wave.</li>
+    <li><b>3[b]</b> ω<sub>c</sub> = 5.28 × 10<sup>10</sup> rad/s (8.40 GHz); V<sub>0c</sub> = 4.01 MV; B<sub>0c</sub> = 22.2 mWb/m²; φ = 2πn/N = 2π(4)/8 = π (180°).</li>
+    <li><b>3[c]</b> Klystron: resonant-cavity, localised interaction; narrow bandwidth (a few %, or wider with stagger tuning); very high gain and power. Used in UHF TV and linear accelerators. TWT: distributed interaction along a non-resonant slow-wave helix; octave bandwidth; gain about 30–60 dB. Used in satellite transponders and EW.</li>
+    <li><b>4[a]</b> A high-current pulse makes an avalanche zone sweep the drift region faster than the saturated velocity, leaving a dense electron-hole plasma behind. The field collapses, so the plasma is "trapped" and drifts out slowly at low field. The slow extraction gives a long transit, so frequency is lower (about 1–10 GHz). Merits: high efficiency (20–60%) and high pulse power. Demerits: very noisy, needs a complex circuit, low duty cycle.</li>
+    <li><b>4[b]</b> Heavily doped P<sup>+</sup> and N<sup>+</sup> regions with a lightly doped intrinsic layer between them. Forward bias floods the I-region with carriers, giving a low R<sub>f</sub>. Reverse bias gives a low C<sub>j</sub> and high impedance. The I-layer sets the breakdown voltage, low capacitance and long carrier lifetime, so the diode acts as a pure resistance at microwave frequencies. Uses: series or shunt switch, variable attenuator (bias-controlled resistance), switched-line or loaded-line phase shifter.</li>
+    <li><b>4[c]</b> Σ mP<sub>m,n</sub>/(mf<sub>0</sub> + nf<sub>p</sub>) = 0 and Σ nP<sub>m,n</sub>/(mf<sub>0</sub> + nf<sub>p</sub>) = 0. Up-converter: f<sub>o</sub> = f<sub>s</sub> + f<sub>p</sub> = 12 GHz; G<sub>max</sub> = f<sub>o</sub>/f<sub>s</sub> = 6 (7.78 dB). Negative-resistance amplifier: f<sub>i</sub> = f<sub>p</sub> − f<sub>s</sub> = 8 GHz.</li>
+    <li><b>5[a]</b> Accelerating or decelerating charges (time-varying current) radiate. On a flared two-wire line, the E-field lines detach from the conductors and form closed loops that propagate as free-space waves once the flare is comparable to λ.</li>
+    <li><b>5[b]</b> P<sub>rad</sub> = ∫∫ sinθ·sinθ dθ dφ = 2π(π/2) = π², so D = 4π/π² = 1.27 (1.05 dB). sinθ = 0.5 at θ = 30° and 150°, so HPBW = 120°.</li>
+    <li><b>5[c]</b> W = 12.48 mm; ε<sub>eff</sub> = 2.05; ΔL = 0.41 mm; L = 10.19 mm. A thicker substrate with lower ε<sub>r</sub> has looser fringing fields and lower Q, which gives wider bandwidth and more radiation relative to stored energy (higher efficiency). The trade-off is surface waves and a larger patch.</li>
+  </ul></details>
+</section>
+</body>
+</html>
